@@ -10,7 +10,7 @@ CREATE TABLE Utilisateur (
     genre VARCHAR(50),
     taille DECIMAL(5,2),
     yeux VARCHAR(50),
-    FOREIGN KEY (email) REFERENCES compte(email)
+    FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
 );
 
 CREATE TABLE Compte (
@@ -22,7 +22,7 @@ CREATE TABLE Compte_facebook (
     email VARCHAR(255) UNIQUE NOT NULL,
     pseudonyme VARCHAR(100) UNIQUE,
     nb_amis INTEGER CHECK(nb_amis>=0),
-    FOREIGN KEY (email) REFERENCES compte(email)
+    FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
 );
 
 CREATE TABLE Compte_fnac (
@@ -31,15 +31,15 @@ CREATE TABLE Compte_fnac (
     email VARCHAR(255) UNIQUE NOT NULL,
     points_fidelite INTEGER CHECK(points_fidelite>=0),
     date_creation_compte DATE,
-    FOREIGN KEY (email) REFERENCES compte(email)
+    FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
 );
 
 CREATE TABLE Amitie (
     user1 INTEGER NOT NULL,
     user2 INTEGER NOT NULL,
     PRIMARY KEY (user1, user2),
-    FOREIGN KEY (user1) REFERENCES Compte_Facebook(id_Compte),
-    FOREIGN KEY (user2) REFERENCES Compte_Facebook(id_Compte)
+    FOREIGN KEY (user1) REFERENCES Compte_Facebook(id_Compte) ON DELETE CASCADE,
+    FOREIGN KEY (user2) REFERENCES Compte_Facebook(id_Compte) ON DELETE CASCADE
 );
 
 CREATE TABLE Groupe_facebook (
@@ -53,16 +53,16 @@ CREATE TABLE Appartenance_groupe (
     id_Compte INTEGER NOT NULL,
     id_groupe INTEGER NOT NULL,
     PRIMARY KEY (id_Compte, id_groupe),
-    FOREIGN KEY (id_Compte) REFERENCES Compte_facebook(id_Compte),
-    FOREIGN KEY (id_groupe) REFERENCES Groupes_facebook(id_groupe)
+    FOREIGN KEY (id_Compte) REFERENCES Compte_facebook(id_Compte) ON DELETE CASCADE,
+    FOREIGN KEY (id_groupe) REFERENCES Groupes_facebook(id_groupe) ON DELETE CASCADE
 );
 
 CREATE TABLE Achat(
     id_Client INTEGER NOT NULL,
     id_Produit INTEGER NOT NULL,
     PRIMARY KEY (id_Client, id_Produit),
-    FOREIGN KEY (id_Client) REFERENCES Compte_fnac(id_Client),
-    FOREIGN KEY (id_Produit) REFERENCES Produit(id)
+    FOREIGN KEY (id_Client) REFERENCES Compte_fnac(id_Client) ON DELETE CASCADE,
+    FOREIGN KEY (id_Produit) REFERENCES Produit(id) ON DELETE CASCADE
 );
 
 CREATE TABLE Produit(
@@ -82,8 +82,8 @@ CREATE TABLE Profil_BigMatch(
     premium BOOLEAN,
     description_utilisateur VARCHAR(500),
     date_inscription DATE NOT NULL,
-    FOREIGN KEY (pseudo_facebook) REFERENCES Compte_facebook(pseudonyme),
-    FOREIGN KEY (pseudo_fnac) REFERENCES Compte_fnac(pseudonyme)
+    FOREIGN KEY (pseudo_facebook) REFERENCES Compte_facebook(pseudonyme) ON DELETE CASCADE,
+    FOREIGN KEY (pseudo_fnac) REFERENCES Compte_fnac(pseudonyme) ON DELETE CASCADE
 );
 
 CREATE TABLE Message(
@@ -91,8 +91,8 @@ CREATE TABLE Message(
     destinataire VARCHAR(100) NOT NULL,
     contenu VARCHAR(500),
     PRIMARY KEY(expediteur,destinataire),
-    FOREIGN KEY (expediteur) REFERENCES Profil_BigMatch(pseudonyme),
-    FOREIGN KEY (destinataire) REFERENCES Profil_BigMatch(pseudonyme)
+    FOREIGN KEY (expediteur) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
+    FOREIGN KEY (destinataire) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE
 );
 
 CREATE TABLE Interaction(
@@ -100,8 +100,8 @@ CREATE TABLE Interaction(
     user2 VARCHAR(100) NOT NULL,
     valeur VARCHAR(4) NOT NULL CHECK(valeur IN ('Like','Nope')),
     PRIMARY KEY(user1,user2),
-    FOREIGN KEY (user1) REFERENCES Profil_BigMatch(pseudonyme),
-    FOREIGN KEY (user2) REFERENCES Profil_BigMatch(pseudonyme)
+    FOREIGN KEY (user1) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
+    FOREIGN KEY (user2) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE
 );
 
 CREATE TABLE Participation(
@@ -111,8 +111,8 @@ CREATE TABLE Participation(
     date_inscription DATE,
     site_inscription VARCHAR(50) NOT NULL CHECK(site_inscription IN('Facebook','Fnac','BigMatch')),
     PRIMARY KEY (pseudonyme,id_Evenement),
-    FOREIGN KEY (pseudonyme) REFERENCES Profil_BigMatch(pseudonyme),
-    FOREIGN KEY (id_Evenement) REFERENCES Evenement(id_Evenement)
+    FOREIGN KEY (pseudonyme) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
+    FOREIGN KEY (id_Evenement) REFERENCES Evenement(id_Evenement) ON DELETE CASCADE
 );
 
 CREATE TABLE Evenement(
@@ -125,7 +125,7 @@ CREATE TABLE Evenement(
     capacite_max INTEGER CHECK (capacite_max>=0),
     prix DECIMAL(5,2) CHECK (prix>=0),
     description_evenement VARCHAR(500),
-    FOREIGN KEY (lieu) REFERENCES Lieu(id),
+    FOREIGN KEY (lieu) REFERENCES Lieu(id) ON DELETE CASCADE,
     UNIQUE (lieu,date_evenement,horaire)
 );
 
