@@ -1,6 +1,6 @@
 CREATE TABLE Utilisateur (
     id_Utilisateur SERIAL PRIMARY KEY,
-    email VARCHAR(255),
+    email VARCHAR(255) UNIQUE,
     nom VARCHAR(100),
     prenom VARCHAR(100),
     date_naissance DATE,
@@ -14,14 +14,16 @@ CREATE TABLE Utilisateur (
 );
 
 CREATE TABLE Compte (
-    email
+    email VARCHAR(255) PRIMARY KEY
+    
 );
 
 CREATE TABLE Compte_facebook {
-    id_Compte
-    email
-    pseudonyme
-    nb_amis
+    id_Compte SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE,
+    pseudonyme VARCHAR(100) UNIQUE,
+    nb_amis INTEGER,
+    FOREIGN KEY (email) REFERENCES compte(email)
 };
 
 CREATE TABLE Compte_fnac {
@@ -31,29 +33,9 @@ CREATE TABLE Compte_fnac {
     date_creation_compte
 };
 
-CREATE TABLE Utilisateur (
-    ID_Utilisateur SERIAL PRIMARY KEY,
-    Email VARCHAR(255),
-    Nom VARCHAR(100),
-    Prénom VARCHAR(100),
-    Date_naissance DATE,
-    Nationalité VARCHAR(100),
-    Ville VARCHAR(100),
-    Orientation VARCHAR(100),
-    Genre VARCHAR(50),
-    Taille DECIMAL(5,2),
-    Yeux VARCHAR(50)
-);
-
-CREATE TABLE Compte_Facebook (
-    ID_Compte SERIAL PRIMARY KEY,
-    Pseudonyme VARCHAR(100),
-    Nb_Amis INT
-);
-
 CREATE TABLE Amitie (
-    user1 INT,
-    user2 INT,
+    user1 INT NOT NULL,
+    user2 INT NOT NULL,
     PRIMARY KEY (user1, user2),
     FOREIGN KEY (user1) REFERENCES Compte_Facebook(id_Compte),
     FOREIGN KEY (user2) REFERENCES Compte_Facebook(id_Compte)
@@ -65,43 +47,10 @@ CREATE TABLE Groupe_facebook (
     statut VARCHAR(50)
 );
 
-CREATE TABLE Utilisateur (
-    ID_Utilisateur SERIAL PRIMARY KEY,
-    Email VARCHAR(255),
-    Nom VARCHAR(100),
-    Prénom VARCHAR(100),
-    Date_naissance DATE,
-    Nationalité VARCHAR(100),
-    Ville VARCHAR(100),
-    Orientation VARCHAR(100),
-    Genre VARCHAR(50),
-    Taille DECIMAL(5,2),
-    Yeux VARCHAR(50)
-);
-
-CREATE TABLE Compte_Facebook (
-    ID_Compte SERIAL PRIMARY KEY,
-    Pseudonyme VARCHAR(100),
-    Nb_Amis INTEGER
-);
-
-CREATE TABLE Amitié_Facebook (
-    user1 INTEGER,
-    user2 INTEGER,
-    PRIMARY KEY (user1, user2),
-    FOREIGN KEY (user1) REFERENCES Compte_Facebook(ID_Compte),
-    FOREIGN KEY (user2) REFERENCES Compte_Facebook(ID_Compte)
-);
-
-CREATE TABLE Groupe_Facebook (
-    ID_groupe SERIAL PRIMARY KEY,
-    capacite_max INTEGER,
-    statut VARCHAR(50)
-);
 
 CREATE TABLE Appartenance_groupe (
-    id_Compte INTEGER,
-    id_groupe INTEGER,
+    id_Compte INTEGER NOT NULL,
+    id_groupe INTEGER NOT NULL,
     PRIMARY KEY (id_Compte, id_groupe),
     FOREIGN KEY (id_Compte) REFERENCES Compte_facebook(id_Compte),
     FOREIGN KEY (id_groupe) REFERENCES Groupes_facebook(id_groupe)
@@ -175,7 +124,7 @@ CREATE TABLE Lieu{
 
 CREATE TABLE Tag (
     table_concernee VARCHAR(50) NOT NULL CHECK (
-        Table_concernée IN (
+        table_concernee IN (
             'Profil_BigMatch',
             'Evenement',
             'Produit',
