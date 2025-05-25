@@ -139,27 +139,61 @@ CREATE TABLE Lieu(
     UNIQUE(adresse,ville,nom)
 ); 
 
-CREATE TABLE Tag (
-    table_concernee VARCHAR(50) NOT NULL CHECK (
-        table_concernee IN (
-            'Profil_BigMatch',
-            'Evenement',
-            'Produit',
-            'Compte_Facebook',
-            'Groupe_Facebook'
-        )
-    ),
-    id_Taggeur INTEGER NOT NULL,
-    nom VARCHAR(100) NOT NULL,
-    
-    -- Contrainte d'intégrité conditionnelle
-    CONSTRAINT fk_taggeur CHECK (
-        (Table_concernée = 'Profil_BigMatch' AND id_Taggeur IN (SELECT id_Profil FROM Profil_BigMatch)) OR
-        (Table_concernée = 'Evenement' AND id_Taggeur IN (SELECT id_Evenement FROM Evenement)) OR
-        (Table_concernée = 'Produit' AND id_Taggeur IN (SELECT id FROM Produit)) OR
-        (Table_concernée = 'Compte_Facebook' AND id_Taggeur IN (SELECT id_Compte FROM Compte_facebook)) OR
-        (Table_concernée = 'Groupe_Facebook' AND id_Taggeur IN (SELECT id_Groupe FROM Groupe_facebook))
-    )
-
-    PRIMARY KEY(table_concernee, id_taggeur)
+CREATE TABLE Genre (
+    id SERIAL PRIMARY KEY,
+    libelle VARCHAR(50) NOT NULL UNIQUE,
+    pronom VARCHAR(20)
 );
+
+CREATE TABLE Orientation (
+    id SERIAL PRIMARY KEY,
+    libelle VARCHAR(50) NOT NULL UNIQUE,
+    explication TEXT
+);
+
+CREATE TABLE Compatibilite (
+    orientation_ID INT REFERENCES Orientation(id),
+    genre_source_ID INT REFERENCES Genre(id),
+    genre_cible_ID INT REFERENCES Genre(id),
+    compatibilite BOOLEAN NOT NULL,
+    PRIMARY KEY (orientation_ID, genre_source_ID, genre_cible_ID)
+);
+
+CREATE OR REPLACE FUNCTION nettoyage_tags_apres_supp()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_TABLE_NAME = 'Profil_Bigmatch' THEN
+        DELETE FROM Tag WHERE table_concernee = 'Profil_BigMatch' AND id_Taggeur = OLD.id_Profil;
+    ELSIF TG_TABLE_NAME = 'Evenement' THEN
+        DELETE FROM Tag WHERE table_concernee = 'Evenement' AND id_Taggeur = OLD.id_Evenement;
+    ELSIF TG_TABLE_NAME = 'Produit' THEN
+        DELETE FROM Tag WHERE table_concernee = 'Produit' AND id_Taggeur = OLD.id;
+    ELSIF TG_TABLE_NAME = 'Compte_Facebook' THEN
+        DELETE FROM Tag WHERE table_concernee = 'Compte_Facebook' AND id_Taggeur = OLD.id_Compte;
+    ELSIF TG_TABLE_NAME = 'Groupe_Facebook' THEN
+        DELETE FROM Tag WHERE table_concernee = 'Groupe_Facebook' AND id_Taggeur = OLD.id_Groupe;
+    END IF;
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Créer le trigger sur chaque table taggeable
+CREATE TRIGGER trg_clean_profil_tags
+BEFORE DELETE ON Profil_BigMatch
+FOR EACH ROW EXECUTE FUNCTION nettoyage_tags_apres_supp();
+
+CREATE TRIGGER trg_clean_evenement_tags
+BEFORE DELETE ON Evenement
+FOR EACH ROW EXECUTE FUNCTION nettoyage_tags_apres_supp();
+
+CREATE TRIGGER trg_clean_produit_tags
+BEFORE DELETE ON Produit
+FOR EACH ROW EXECUTE FUNCTION nettoyage_tags_apres_supp();
+
+CREATE TRIGGER trg_clean_compte_facebook_tags
+BEFORE DELETE ON Compte_Facebook
+FOR EACH ROW EXECUTE FUNCTION nettoyage_tags_apres_supp();
+
+CREATE TRIGGER trg_clean_groupe_facebook_tags
+BEFORE DELETE ON Groupe_Facebook
+FOR EACH ROW EXECUTE FUNCTION nettoyage_tags_apres_supp();
