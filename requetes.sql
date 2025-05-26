@@ -1,6 +1,6 @@
 -- 1. Requête qui porte sur au moins trois tables
 
-    --Tout les évenements qui ont lieu dans ta ville trié par prix
+    --Tout les évenements qui ont lieu dans ta ville dans la prochaine semaine trié par prix
 PREPARE evenement_a_venir(INTEGER) AS
 SELECT nom
 FROM Evenement
@@ -9,7 +9,7 @@ JOIN Utilisateur ON Utilisateur.ville = Lieu.ville
 WHERE Utilisateur.id_Utilisateur = $1 
 AND Evenement.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
 AND Evenement.date_evenement >= CURRENT_DATE
-ORDER BY Evenement.prix DESC;
+ORDER BY Evenement.prix ASC;
 
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
 
