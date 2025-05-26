@@ -11,23 +11,24 @@ WHERE i1.valeur = 'Like' AND i2.valeur = 'Like';
 
 -- 3. Sous-requête corrélée
 
-
--- 4. Sous-requête dans le FROM
-
-
--- 5. Sous-requête dans le WHERE
-
--- Evenement à venir sans participant premium
+    -- Evenement avec que des moins de 30 ans
 SELECT e.id_Evenement, e.nom, e.date_evenement
 FROM Evenement e
 WHERE NOT EXISTS (
     SELECT 1
     FROM Participation p
     JOIN Profil_BigMatch pb ON p.pseudonyme = pb.pseudonyme
+    JOIN Utilisateur u ON p.email = u.email
     WHERE p.id_Evenement = e.id_Evenement
-    AND pb.premium = TRUE
+    AND DATE_PART('year', AGE(u.date_naissance)) >= 30
 )
 AND e.date_evenement > CURRENT_DATE;
+
+-- 4. Sous-requête dans le FROM
+
+
+-- 5. Sous-requête dans le WHERE
+
 
 
 -- 6. Deux agrégats nécessitant GROUP BY et HAVING
@@ -49,11 +50,15 @@ ORDER BY pourcentage_remplissage DESC;
 
 -- 7. Requête impliquant le calcul de deux agrégats (par exemple, les moyennes d'un ensemble de maximums)
 
+-- personne qui a le meilleur rapport entre ses likes et ses matchs
+SELECT 
+
 
 -- 8. Jointure externe (LEFT JOIN, RIGHT JOIN ou FULL JOIN)
 
 
 -- 9. Deux requêtes équivalentes exprimant une condition de totalité:
+    -- Les utilisateurs dont tous les évènements intéréssés ont le même tag
 --    a) Avec des sous-requêtes corrélées
 
 
@@ -82,8 +87,12 @@ ORDER BY pourcentage_remplissage DESC;
 
 -- 12. Requête utilisant du fenêtrage (par exemple le top 10 des personnes les plus nopées par mois)
 
--- Évolution mensuelle du taux de matchs par ville (à faire)
+-- Évolution mensuelle du nbre de matchs par ville (à faire)
 
+-- Rab : Match Parfait (tous les tags exactement parfaits, au - 5 eventements en commun intéréssés
+-- Rencontres manquées
+-- Acheteurs compulsifs
+-- comparaison entre trancs d'ages (qui match le plus ?)
 
 -- Rab : Trouver les 5 meilleurs matchs potentiels en fonction des tags
 WITH tags_utilisateur AS (
