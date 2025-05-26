@@ -117,19 +117,14 @@ LIMIT 10;
 
 -- 8. Jointure externe (LEFT JOIN, RIGHT JOIN ou FULL JOIN)
 
-<<<<<<< HEAD
+    --Selectionne les fantômes : personnes n'ayant aucune interaction et aucune participation à un évenement 
 SELECT u.id_Utilisateur
 FROM Utilisateur u
 JOIN Profil_BigMatch p ON u.email = p.email
 LEFT JOIN Interaction i ON p.pseudonyme = i.user1
-LEFT JOIN Message m ON p.pseudonyme = m.expediteur
 LEFT JOIN Participation pa ON p.pseudonyme = pa.pseudonyme
 WHERE i.user1 IS NULL 
-  AND m.expediteur IS NULL 
   AND pa.pseudonyme IS NULL;
-=======
-    --
->>>>>>> d867a1d4e8bfee16593e322ce844cbc0fcf3cf37
 
 -- 9. Deux requêtes équivalentes exprimant une condition de totalité:
     -- Les utilisateurs dont tous les évènements intéréssés ont le même tag
