@@ -3,13 +3,13 @@
     --Tout les évenements qui ont lieu dans ta ville dans la prochaine semaine trié par prix
 PREPARE evenement_a_venir(INTEGER) AS
 SELECT nom
-FROM Evenement
-JOIN Lieu ON Evenement.lieu = Lieu.id
-JOIN Utilisateur ON Utilisateur.ville = Lieu.ville 
-WHERE Utilisateur.id_Utilisateur = $1 
-AND Evenement.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
-AND Evenement.date_evenement >= CURRENT_DATE
-ORDER BY Evenement.prix ASC;
+FROM Evenement e
+JOIN Lieu l ON e.lieu = l.id
+JOIN Utilisateur u ON u.ville = l.ville 
+WHERE u.id_Utilisateur = $1 
+AND e.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
+AND e.date_evenement >= CURRENT_DATE
+ORDER BY e.prix ASC;
 
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
 
@@ -117,6 +117,7 @@ LIMIT 10;
 
 -- 8. Jointure externe (LEFT JOIN, RIGHT JOIN ou FULL JOIN)
 
+    --
 
 -- 9. Deux requêtes équivalentes exprimant une condition de totalité:
     -- Les utilisateurs dont tous les évènements intéréssés ont le même tag
