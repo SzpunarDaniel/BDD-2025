@@ -199,12 +199,12 @@ WHERE cn.points_fidelite > 1;
 SELECT u.id_Utilisateur, u.email
 FROM Utilisateur u
 JOIN Compte_facebook cf ON u.email = cf.email
-WHERE cf.nb_amis > 100
+WHERE cf.nb_amis > 1
 UNION ALL
 SELECT u.id_Utilisateur, u.email
 FROM Utilisateur u
 JOIN Compte_fnac cn ON u.email = cn.email
-WHERE cn.points_fidelite > 500;
+WHERE cn.points_fidelite > 1;
 
 --     c) Version modifiée pour que les deux requêtes retournent le même résultat
 
@@ -213,12 +213,12 @@ FROM (
     SELECT u.id_Utilisateur, u.email
     FROM Utilisateur u
     JOIN Compte_facebook cf ON u.email = cf.email
-    WHERE cf.nb_amis > 100
+    WHERE cf.nb_amis > 1
     UNION ALL
     SELECT u.id_Utilisateur, u.email
     FROM Utilisateur u
     JOIN Compte_fnac cn ON u.email = cn.email
-    WHERE cn.points_fidelite > 500
+    WHERE cn.points_fidelite > 1
 ) AS combined_results;
 
 -- 11. Requête récursive (par exemple pour calculer la prochaine date disponible pour un lieu très demandé)
