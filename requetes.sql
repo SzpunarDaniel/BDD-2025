@@ -1,5 +1,13 @@
 -- 1. Requête qui porte sur au moins trois tables
 
+    --Tout les évenements qui ont lieu dans ta ville trié par prix
+PREPARE evenement_a_venir(INTEGER) AS
+SELECT nom
+FROM Evenement
+JOIN Lieu ON Evenement.lieu = Lieu.id
+JOIN Utilisateur ON Utilisateur.ville = Lieu.ville 
+WHERE Utilisateur.id_Utilisateur = $1
+ORDER BY Evenement.prix DESC;
 
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
 
