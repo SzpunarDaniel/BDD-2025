@@ -6,7 +6,9 @@ SELECT nom
 FROM Evenement
 JOIN Lieu ON Evenement.lieu = Lieu.id
 JOIN Utilisateur ON Utilisateur.ville = Lieu.ville 
-WHERE Utilisateur.id_Utilisateur = $1
+WHERE Utilisateur.id_Utilisateur = $1 
+AND Evenement.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
+AND Evenement.date_evenement >= CURRENT_DATE
 ORDER BY Evenement.prix DESC;
 
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
