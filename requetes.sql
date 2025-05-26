@@ -1,5 +1,7 @@
 -- 1. Requête qui porte sur au moins trois tables
 
+<<<<<<< HEAD
+=======
     --Tout les évenements qui ont lieu dans ta ville dans la prochaine semaine trié par prix
 PREPARE evenement_a_venir(INTEGER) AS
 SELECT nom
@@ -11,6 +13,7 @@ AND e.date_evenement <= CURRENT_DATE + INTERVAL '7 days'
 AND e.date_evenement >= CURRENT_DATE
 ORDER BY e.prix ASC;
 
+>>>>>>> d867a1d4e8bfee16593e322ce844cbc0fcf3cf37
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
 
     -- Matchs
@@ -69,7 +72,6 @@ WHERE e.prix < (
 )
 ORDER BY e.type_evenement, e.prix;
 
-
 -- 6. Deux agrégats nécessitant GROUP BY et HAVING
 
     -- Evénements qui ont atteint au moins 80% de leur capacité maximale.
@@ -86,10 +88,9 @@ GROUP BY e.id_Evenement, e.nom, e.capacite_max
 HAVING COUNT(p.pseudonyme) * 100.0 / e.capacite_max >= 80
 ORDER BY pourcentage_remplissage DESC;
 
-
 -- 7. Requête impliquant le calcul de deux agrégats (par exemple, les moyennes d'un ensemble de maximums)
 
-    -- 10 personnes qui ont le meilleur rapport entre likes et matchs
+    -- 10 personnes qui ont le meilleur rapport entre likes et matchs (fenêtrage ?)
 SELECT 
     user1 AS utilisateur, -- L'ID de l'utilisateur
     COUNT(*) AS total_likes_envoyes, -- Nombre total de personnes likées par l'utilisateur
@@ -114,10 +115,21 @@ HAVING COUNT(*) >= 5  -- Au moins 5 likes envoyés
 ORDER BY taux_reussite DESC, total_matchs DESC
 LIMIT 10;
 
-
 -- 8. Jointure externe (LEFT JOIN, RIGHT JOIN ou FULL JOIN)
 
+<<<<<<< HEAD
+SELECT u.id_Utilisateur
+FROM Utilisateur u
+JOIN Profil_BigMatch p ON u.email = p.email
+LEFT JOIN Interaction i ON p.pseudonyme = i.user1
+LEFT JOIN Message m ON p.pseudonyme = m.expediteur
+LEFT JOIN Participation pa ON p.pseudonyme = pa.pseudonyme
+WHERE i.user1 IS NULL 
+  AND m.expediteur IS NULL 
+  AND pa.pseudonyme IS NULL;
+=======
     --
+>>>>>>> d867a1d4e8bfee16593e322ce844cbc0fcf3cf37
 
 -- 9. Deux requêtes équivalentes exprimant une condition de totalité:
     -- Les utilisateurs dont tous les évènements intéréssés ont le même tag
@@ -177,18 +189,48 @@ ORDER BY pseudonyme;
 -- 10. Deux requêtes qui renverraient le même résultat sans NULLs mais donnent des résultats différents avec NULLs:
 --     a) Première version
 
+SELECT u.id_Utilisateur, u.email
+FROM Utilisateur u
+JOIN Compte_facebook cf ON u.email = cf.email
+WHERE cf.nb_amis > 1
+UNION
+SELECT u.id_Utilisateur, u.email
+FROM Utilisateur u
+JOIN Compte_fnac cn ON u.email = cn.email
+WHERE cn.points_fidelite > 1;
+
 --     b) Deuxième version (donne un résultat différent à cause des NULLs)
+
+SELECT u.id_Utilisateur, u.email
+FROM Utilisateur u
+JOIN Compte_facebook cf ON u.email = cf.email
+WHERE cf.nb_amis > 100
+UNION ALL
+SELECT u.id_Utilisateur, u.email
+FROM Utilisateur u
+JOIN Compte_fnac cn ON u.email = cn.email
+WHERE cn.points_fidelite > 500;
 
 --     c) Version modifiée pour que les deux requêtes retournent le même résultat
 
+SELECT DISTINCT u.id_Utilisateur, u.email
+FROM (
+    SELECT u.id_Utilisateur, u.email
+    FROM Utilisateur u
+    JOIN Compte_facebook cf ON u.email = cf.email
+    WHERE cf.nb_amis > 100
+    UNION ALL
+    SELECT u.id_Utilisateur, u.email
+    FROM Utilisateur u
+    JOIN Compte_fnac cn ON u.email = cn.email
+    WHERE cn.points_fidelite > 500
+) AS combined_results;
 
 -- 11. Requête récursive (par exemple pour calculer la prochaine date disponible pour un lieu très demandé)
-
 
 -- 12. Requête utilisant du fenêtrage
 
 -- Évolution mensuelle du nbre de matchs par ville (à faire)
-
 
 ------------------------------------------------------------------------------------------------------------------
 -- Rab : Match Parfait (tous les tags exactement parfaits, au - 5 eventements en commun intéréssés
