@@ -1,4 +1,27 @@
-DROP TABLE IF EXISTS Utilisateur, Compte, Compte_facebook, Compte_fnac, Amitie, Groupe_facebook, Appartenance_groupe, Achat, Produit, Profil_BigMatch, Message, Interaction, Participation, Evenement, Lieu, Genre, Orientation, Compatibilite, Tag
+DROP TABLE IF EXISTS 
+Utilisateur, 
+Compte, 
+Compte_facebook, 
+Compte_fnac, 
+Amitie, 
+Groupe_facebook, 
+Appartenance_groupe, 
+Achat, 
+Produit, 
+Profil_BigMatch, 
+Message, 
+Interaction, 
+Participation, 
+Evenement, 
+Lieu, 
+Genre, 
+Orientation, 
+Compatibilite, 
+Tag;
+
+CREATE TABLE Compte (
+    email VARCHAR(255) PRIMARY KEY
+);
 
 CREATE TABLE Utilisateur (
     id_Utilisateur SERIAL PRIMARY KEY,
@@ -6,17 +29,13 @@ CREATE TABLE Utilisateur (
     nom VARCHAR(100),
     prenom VARCHAR(100),
     date_naissance DATE CHECK (date_naissance <= CURRENT_DATE - INTERVAL '18 years'),
-    nationalite VARCHAR(100),
+    nationalité VARCHAR(100),
     ville VARCHAR(100),
     orientation VARCHAR(100),
     genre VARCHAR(50),
     taille DECIMAL(5,2),
     yeux VARCHAR(50),
-    FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
-);
-
-CREATE TABLE Compte (
-    email VARCHAR(255) PRIMARY KEY
+    FOREIGN KEY (email) REFERENCES Compte(email) ON DELETE CASCADE
 );
 
 CREATE TABLE Compte_facebook (
@@ -25,7 +44,7 @@ CREATE TABLE Compte_facebook (
     pseudonyme VARCHAR(100) UNIQUE,
     nb_amis INTEGER CHECK(nb_amis>=0),
     date_creation_compte DATE,
-    FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
+    FOREIGN KEY (email) REFERENCES Compte(email) ON DELETE CASCADE
 );
 
 CREATE TABLE Compte_fnac (
@@ -34,19 +53,19 @@ CREATE TABLE Compte_fnac (
     email VARCHAR(255) UNIQUE NOT NULL,
     points_fidelite INTEGER CHECK(points_fidelite>=0),
     date_creation_compte DATE,
-    FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
+    FOREIGN KEY (email) REFERENCES Compte(email) ON DELETE CASCADE
 );
 
 CREATE TABLE Amitie (
     user1 INTEGER NOT NULL,
     user2 INTEGER NOT NULL,
     PRIMARY KEY (user1, user2),
-    FOREIGN KEY (user1) REFERENCES Compte_Facebook(id_Compte) ON DELETE CASCADE,
-    FOREIGN KEY (user2) REFERENCES Compte_Facebook(id_Compte) ON DELETE CASCADE
+    FOREIGN KEY (user1) REFERENCES Compte_facebook(id_Compte) ON DELETE CASCADE,
+    FOREIGN KEY (user2) REFERENCES Compte_facebook(id_Compte) ON DELETE CASCADE
 );
 
 CREATE TABLE Groupe_facebook (
-    id_groupe SERIAL PRIMARY KEY,
+    id_Groupe SERIAL PRIMARY KEY,
     capacite_max INTEGER CHECK (capacite_max>=2),
     statut VARCHAR(50)
 );
@@ -54,10 +73,19 @@ CREATE TABLE Groupe_facebook (
 
 CREATE TABLE Appartenance_groupe (
     id_Compte INTEGER NOT NULL,
-    id_groupe INTEGER NOT NULL,
-    PRIMARY KEY (id_Compte, id_groupe),
+    id_Groupe INTEGER NOT NULL,
+    PRIMARY KEY (id_Compte, id_Groupe),
     FOREIGN KEY (id_Compte) REFERENCES Compte_facebook(id_Compte) ON DELETE CASCADE,
-    FOREIGN KEY (id_groupe) REFERENCES Groupes_facebook(id_groupe) ON DELETE CASCADE
+    FOREIGN KEY (id_Groupe) REFERENCES Groupe_facebook(id_Groupe) ON DELETE CASCADE
+);
+
+CREATE TABLE Produit(
+    id SERIAL PRIMARY KEY,
+    type_produit VARCHAR(100),
+    titre VARCHAR(100),
+    auteur VARCHAR(100),
+    genre VARCHAR(100),
+    prix DECIMAL(5,2) CHECK (prix>=0)
 );
 
 CREATE TABLE Achat(
@@ -68,20 +96,11 @@ CREATE TABLE Achat(
     FOREIGN KEY (id_Produit) REFERENCES Produit(id) ON DELETE CASCADE
 );
 
-CREATE TABLE Produit(
-    id SERIAL PRIMARY,
-    type_produit VARCHAR(100),
-    titre VARCHAR(100),
-    auteur VARCHAR(100),
-    genre VARCHAR(100),
-    prix DECIMAL(5,2) CHECK (prix>=0)
-);
-
 CREATE TABLE Profil_BigMatch(
     pseudonyme VARCHAR(100) PRIMARY KEY,
     pseudo_facebook VARCHAR(100) UNIQUE,
     pseudo_fnac VARCHAR(100) UNIQUE,
-    email VARCHAR(255) UNIQUE NOT UNIQUE,
+    email VARCHAR(255) UNIQUE NOT NULL,
     premium BOOLEAN,
     description_utilisateur VARCHAR(500),
     date_inscription DATE NOT NULL,
@@ -109,16 +128,15 @@ CREATE TABLE Interaction(
     FOREIGN KEY (user2) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE
 );
 
-CREATE TABLE Participation(
-    pseudonyme VARCHAR(100) NOT NULL,
-    id_Evenement INTEGER NOT NULL,
-    statut VARCHAR(50) NOT NULL CHECK(statut IN('Interesse','Inscrit')),
-    date_inscription DATE,
-    site_inscription VARCHAR(50) NOT NULL CHECK(site_inscription IN('Facebook','Fnac','BigMatch')),
-    PRIMARY KEY (pseudonyme,id_Evenement),
-    FOREIGN KEY (pseudonyme) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
-    FOREIGN KEY (id_Evenement) REFERENCES Evenement(id_Evenement) ON DELETE CASCADE
-);
+CREATE TABLE Lieu(
+    id SERIAL PRIMARY KEY,
+    nom VARCHAR(100),
+    ville VARCHAR(100),
+    accessibilitePMR BOOLEAN,
+    nbParking INTEGER CHECK (nbParking>=0),
+    adresse VARCHAR(100),
+    UNIQUE(adresse,ville,nom)
+); 
 
 CREATE TABLE Evenement(
     id_Evenement SERIAL PRIMARY KEY,
@@ -134,15 +152,16 @@ CREATE TABLE Evenement(
     UNIQUE (lieu,date_evenement,horaire)
 );
 
-CREATE TABLE Lieu(
-    id SERIAL PRIMARY KEY,
-    nom VARCHAR(100),
-    ville VARCHAR(100),
-    accessibilitePMR BOOLEAN,
-    nbParking INTEGER CHECK (nbParking>=0),
-    adresse VARCHAR(100),
-    UNIQUE(adresse,ville,nom)
-); 
+CREATE TABLE Participation(
+    pseudonyme VARCHAR(100) NOT NULL,
+    id_Evenement INTEGER NOT NULL,
+    statut VARCHAR(50) NOT NULL CHECK(statut IN('Interesse','Inscrit')),
+    date_inscription DATE,
+    site_inscription VARCHAR(50) NOT NULL CHECK(site_inscription IN('Facebook','Fnac','BigMatch')),
+    PRIMARY KEY (pseudonyme,id_Evenement),
+    FOREIGN KEY (pseudonyme) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
+    FOREIGN KEY (id_Evenement) REFERENCES Evenement(id_Evenement) ON DELETE CASCADE
+);
 
 CREATE TABLE Genre (
     id SERIAL PRIMARY KEY,
@@ -176,16 +195,6 @@ CREATE TABLE Tag (
     ),
     id_Taggeur INTEGER NOT NULL,
     nom VARCHAR(100) NOT NULL,
-    
-    -- Contrainte d'intégrité conditionnelle
-    CONSTRAINT fk_taggeur CHECK (
-        (Table_concernée = 'Profil_BigMatch' AND id_Taggeur IN (SELECT id_Profil FROM Profil_BigMatch)) OR
-        (Table_concernée = 'Evenement' AND id_Taggeur IN (SELECT id_Evenement FROM Evenement)) OR
-        (Table_concernée = 'Produit' AND id_Taggeur IN (SELECT id FROM Produit)) OR
-        (Table_concernée = 'Compte_Facebook' AND id_Taggeur IN (SELECT id_Compte FROM Compte_facebook)) OR
-        (Table_concernée = 'Groupe_Facebook' AND id_Taggeur IN (SELECT id_Groupe FROM Groupe_facebook))
-    )
-
     PRIMARY KEY(table_concernee, id_taggeur)
 );
 
@@ -207,7 +216,49 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
--- Créer le trigger sur chaque table taggeable
+CREATE OR REPLACE FUNCTION check_tag_referential_integrity()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.table_concernee = 'Profil_BigMatch' THEN
+        IF NOT EXISTS (SELECT 1 FROM Profil_BigMatch WHERE id_Profil = NEW.id_Taggeur) THEN
+            RAISE EXCEPTION 'ID % n''existe pas dans Profil_BigMatch', NEW.id_Taggeur;
+        END IF;
+    ELSIF NEW.table_concernee = 'Evenement' THEN
+        IF NOT EXISTS (SELECT 1 FROM Evenement WHERE id_Evenement = NEW.id_Taggeur) THEN
+            RAISE EXCEPTION 'ID % n''existe pas dans Evenement', NEW.id_Taggeur;
+        END IF;
+    ELSIF NEW.table_concernee = 'Produit' THEN
+        IF NOT EXISTS (SELECT 1 FROM Produit WHERE id = NEW.id_Taggeur) THEN
+            RAISE EXCEPTION 'ID % n''existe pas dans Produit', NEW.id_Taggeur;
+        END IF;
+    ELSIF NEW.table_concernee = 'Compte_Facebook' THEN
+        IF NOT EXISTS (SELECT 1 FROM Compte_facebook WHERE id_Compte = NEW.id_Taggeur) THEN
+            RAISE EXCEPTION 'ID % n''existe pas dans Compte_Facebook', NEW.id_Taggeur;
+        END IF;
+    ELSIF NEW.table_concernee = 'Groupe_Facebook' THEN
+        IF NOT EXISTS (SELECT 1 FROM Groupe_facebook WHERE id_Groupe = NEW.id_Taggeur) THEN
+            RAISE EXCEPTION 'ID % n''existe pas dans Groupe_Facebook', NEW.id_Taggeur;
+        END IF;
+    ELSE
+        RAISE EXCEPTION 'Table concernée invalide: %', NEW.table_concernee;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Trigger pour les INSERT
+CREATE TRIGGER trg_check_tag_insert
+BEFORE INSERT ON Tag
+FOR EACH ROW
+EXECUTE FUNCTION check_tag_referential_integrity();
+
+-- Trigger pour les UPDATE
+CREATE TRIGGER trg_check_tag_update
+BEFORE UPDATE OF table_concernee, id_Taggeur ON Tag
+FOR EACH ROW
+EXECUTE FUNCTION check_tag_referential_integrity();
+
+-- Trigger avant de DELETE
 CREATE TRIGGER trg_clean_profil_tags
 BEFORE DELETE ON Profil_BigMatch
 FOR EACH ROW EXECUTE FUNCTION nettoyage_tags_apres_supp();
