@@ -1,4 +1,4 @@
-
+psql projetbd -c "\copy Utilisateur(id_Utilisateur, email, nom, prenom, date_naissance, nationalite, ville, orientation, genre, taille, yeux) FROM 'CSV/Utilisateurs.csv' WITH CSV HEADER DELIMITER ',';"
 psql projetbd -c "\copy Compte(email) FROM 'CSV/Compte.csv' WITH CSV HEADER DELIMITER ',';"
 psql projetbd -c "\copy Genre(libelle, pronom) FROM 'CSV/Genre.csv' WITH CSV HEADER DELIMITER ',';"
 psql projetbd -c "\copy Orientation(libelle, explication) FROM 'CSV/Orientation.csv' WITH CSV HEADER DELIMITER ',';"

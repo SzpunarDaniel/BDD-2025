@@ -17,6 +17,7 @@ ORDER BY e.prix ASC;
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
 
     -- Matchs
+PREPARE all_match AS
 SELECT i1.user1 AS utilisateur1, i2.user1 AS utilisateur2
 FROM Interaction i1
 JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1
@@ -25,6 +26,7 @@ WHERE i1.valeur = 'Like' AND i2.valeur = 'Like';
 -- 3. Sous-requête corrélée
 
     -- Evenement avec que des moins de 30 ans
+PREPARE evenement_moins_trentre_ans AS
 SELECT e.id_Evenement, e.nom, e.date_evenement
 FROM Evenement e
 WHERE NOT EXISTS (
@@ -40,6 +42,7 @@ AND e.date_evenement > CURRENT_DATE;
 -- 4. Sous-requête dans le FROM
     
     --Trouver la moyenne des likes reçus par les utilisateurs par tranche d'âge.
+PREPARE moyenne_tranche_age AS
 SELECT tranche_age, AVG(nb_likes) AS moyenne_likes
 FROM (
     SELECT 
@@ -63,6 +66,7 @@ ORDER BY tranche_age;
 -- 5. Sous-requête dans le WHERE
 
     -- Evénements dont le prix est inférieur à la moyenne des événements du même type.
+PREPARE evenement_prix_inferieur AS
 SELECT e.id_Evenement, e.nom, e.type_evenement, e.prix
 FROM Evenement e
 WHERE e.prix < (
@@ -75,6 +79,7 @@ ORDER BY e.type_evenement, e.prix;
 -- 6. Deux agrégats nécessitant GROUP BY et HAVING
 
     -- Evénements qui ont atteint au moins 80% de leur capacité maximale.
+PREPARE presque_capacite_max AS
 SELECT 
     e.id_Evenement, 
     e.nom, 
@@ -90,7 +95,8 @@ ORDER BY pourcentage_remplissage DESC;
 
 -- 7. Requête impliquant le calcul de deux agrégats (par exemple, les moyennes d'un ensemble de maximums)
 
-    -- 10 personnes qui ont le meilleur rapport entre likes et matchs (fenêtrage ?)
+    -- 10 personnes qui ont le meilleur rapport entre likes et matchs
+PREPARE meilleur_rapport AS
 SELECT 
     user1 AS utilisateur, -- L'ID de l'utilisateur
     COUNT(*) AS total_likes_envoyes, -- Nombre total de personnes likées par l'utilisateur
@@ -118,6 +124,7 @@ LIMIT 10;
 -- 8. Jointure externe (LEFT JOIN, RIGHT JOIN ou FULL JOIN)
 
     --Selectionne les fantômes : personnes n'ayant aucune interaction et aucune participation à un évenement 
+PREPARE fantome AS
 SELECT u.id_Utilisateur
 FROM Utilisateur u
 JOIN Profil_BigMatch p ON u.email = p.email
@@ -129,7 +136,7 @@ WHERE i.user1 IS NULL
 -- 9. Deux requêtes équivalentes exprimant une condition de totalité:
     -- Les utilisateurs dont tous les évènements intéréssés ont le même tag
 --    a) Avec des sous-requêtes corrélées
-
+PREPARE interesse_meme_tag_a AS
 SELECT DISTINCT 
     pb.pseudonyme,
     t.tag AS tag_commun
@@ -161,6 +168,7 @@ AND EXISTS (
 ORDER BY pb.pseudonyme;
 
 --    b) Avec de l'agrégation
+PREPARE interesse_meme_tag_b AS
 WITH tags_par_utilisateur AS (
     SELECT 
         pb.pseudonyme,
@@ -184,6 +192,7 @@ ORDER BY pseudonyme;
 -- 10. Deux requêtes qui renverraient le même résultat sans NULLs mais donnent des résultats différents avec NULLs:
 --     a) Première version
 -- Compter uniquement les dates de naissance non NULL
+PREPARE nb_date_naissance_a AS
 SELECT g.ville, COUNT(u.date_naissance) AS utilisateurs_avec_date_naissance
 FROM Utilisateur u
 RIGHT JOIN Lieu g ON u.ville = g.ville
@@ -192,6 +201,7 @@ GROUP BY g.ville;
 --     b) Deuxième version (donne un résultat différent à cause des NULLs)
 
 -- Compter toutes les lignes, même avec date_naissance NULL
+PREPARE nb_date_naissance_b AS
 SELECT g.ville, COUNT(*) AS total_utilisateurs
 FROM Utilisateur u
 RIGHT JOIN Lieu g ON u.ville = g.ville
@@ -240,7 +250,7 @@ LIMIT 1;
 -- 12. Requête utilisant du fenêtrage
 
 -- Résumer l'activité des messages d'un utilisateur
-
+PREPARE resumer AS
 SELECT 
     p.pseudonyme,
     p.date_inscription,
@@ -367,6 +377,8 @@ WHERE ec.nb_evenements_communs >= 5
 ORDER BY ec.nb_evenements_communs DESC, u.pseudonyme;
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Rencontres manquées
+PREPARE rencontres_manquees AS
+
 WITH 
 -- Informations sur les orientations et genres
 orientation_info AS (
@@ -471,6 +483,7 @@ ORDER BY
 LIMIT 20;
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- classement des tags des plus "attirants" aux plus repoussants
+PREPARE classement_tag AS
 
 WITH 
 interactions_positives AS ( -- Interactions positives (likes et matchs)
@@ -525,6 +538,8 @@ ORDER BY taux_positif DESC, nb_total DESC;
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Trouver les 10 meilleurs matchs potentiels en fonction des tags
+PREPARE top_match AS
+
 PREPARE meilleurs_matchs(VARCHAR) AS
 WITH 
 tags_utilisateur AS ( -- Tags de l'utilisateur cible
@@ -579,6 +594,7 @@ LIMIT 10;
 
 
 -------------------------------- Trouver les lieux qui ont accueilli des événements avec une capacité maximale supérieure à 100 et qui sont accessibles aux PMR.
+PREPARE lieu_max_accessibles AS
 SELECT l.nom, l.ville, COUNT(e.id_Evenement) AS nb_evenements
 FROM Lieu l
 JOIN Evenement e ON l.id = e.lieu
@@ -590,6 +606,7 @@ ORDER BY nb_evenements DESC;
 
 
 ------------------------------------ Trouver les paires d'utilisateurs qui se sont envoyés des messages mutuellement.
+PREPARE discussion AS
 SELECT m1.expediteur, m1.destinataire
 FROM Message m1
 JOIN Message m2 ON m1.expediteur = m2.destinataire AND m1.destinataire = m2.expediteur
