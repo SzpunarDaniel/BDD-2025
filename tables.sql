@@ -22,6 +22,7 @@ CREATE TABLE Compte_facebook (
     email VARCHAR(255) UNIQUE NOT NULL,
     pseudonyme VARCHAR(100) UNIQUE,
     nb_amis INTEGER CHECK(nb_amis>=0),
+    date_creation_compte DATE,
     FOREIGN KEY (email) REFERENCES compte(email) ON DELETE CASCADE
 );
 
@@ -90,6 +91,7 @@ CREATE TABLE Message(
     expediteur VARCHAR(100) NOT NULL,
     destinataire VARCHAR(100) NOT NULL,
     contenu VARCHAR(500),
+    date_message TIMESTAMP,
     PRIMARY KEY(expediteur,destinataire),
     FOREIGN KEY (expediteur) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
     FOREIGN KEY (destinataire) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE
@@ -99,6 +101,7 @@ CREATE TABLE Interaction(
     user1 VARCHAR(100) NOT NULL,
     user2 VARCHAR(100) NOT NULL,
     valeur VARCHAR(4) NOT NULL CHECK(valeur IN ('Like','Nope')),
+    date_interaction TIMESTAMP,
     PRIMARY KEY(user1,user2),
     FOREIGN KEY (user1) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
     FOREIGN KEY (user2) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE
