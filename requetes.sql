@@ -183,43 +183,21 @@ ORDER BY pseudonyme;
 
 -- 10. Deux requêtes qui renverraient le même résultat sans NULLs mais donnent des résultats différents avec NULLs:
 --     a) Première version
-
-SELECT u.id_Utilisateur, u.email, cf.pseudonyme
+-- Compter uniquement les dates de naissance non NULL
+SELECT g.ville, COUNT(u.date_naissance) AS utilisateurs_avec_date_naissance
 FROM Utilisateur u
-JOIN Compte_facebook cf ON u.email = cf.email
-WHERE cf.nb_amis > 1
-UNION
-SELECT u.id_Utilisateur, u.email, cn.id_Client
-FROM Utilisateur u
-JOIN Compte_fnac cn ON u.email = cn.email
-WHERE cn.points_fidelite > 1;
+RIGHT JOIN Lieu g ON u.ville = g.ville
+GROUP BY g.ville;
 
 --     b) Deuxième version (donne un résultat différent à cause des NULLs)
 
-SELECT u.id_Utilisateur, u.email, cf.pseudonyme
+-- Compter toutes les lignes, même avec date_naissance NULL
+SELECT g.ville, COUNT(*) AS total_utilisateurs
 FROM Utilisateur u
-JOIN Compte_facebook cf ON u.email = cf.email
-WHERE cf.nb_amis > 1
-UNION ALL
-SELECT u.id_Utilisateur, u.email, cn.id_Client
-FROM Utilisateur u
-JOIN Compte_fnac cn ON u.email = cn.email
-WHERE cn.points_fidelite > 1;
+RIGHT JOIN Lieu g ON u.ville = g.ville
+GROUP BY g.ville;
 
---     c) Version modifiée pour que les deux requêtes retournent le même résultat
-
-SELECT DISTINCT u.id_Utilisateur, u.email
-FROM (
-    SELECT u.id_Utilisateur, u.email
-    FROM Utilisateur u
-    JOIN Compte_facebook cf ON u.email = cf.email
-    WHERE cf.nb_amis > 1
-    UNION ALL
-    SELECT u.id_Utilisateur, u.email
-    FROM Utilisateur u
-    JOIN Compte_fnac cn ON u.email = cn.email
-    WHERE cn.points_fidelite > 1
-) AS combined_results;
+--     c) Version modifiée pour que les deux requêtes retournent le même résultat : not null ?
 
 -- 11. Requête récursive (par exemple pour calculer la prochaine date disponible pour un lieu très demandé)
 
@@ -573,3 +551,21 @@ GROUP BY
     g.pronom
 ORDER BY tags_communs DESC
 LIMIT 10;
+
+
+-------------------------------- Trouver les lieux qui ont accueilli des événements avec une capacité maximale supérieure à 100 et qui sont accessibles aux PMR.
+SELECT l.nom, l.ville, COUNT(e.id_Evenement) AS nb_evenements
+FROM Lieu l
+JOIN Evenement e ON l.id = e.lieu
+JOIN Participation p ON e.id_Evenement = p.id_Evenement
+WHERE e.capacite_max > 100
+AND l.accessibilitePMR = TRUE
+GROUP BY l.id, l.nom, l.ville
+ORDER BY nb_evenements DESC;
+
+
+------------------------------------ Trouver les paires d'utilisateurs qui se sont envoyés des messages mutuellement.
+SELECT m1.expediteur, m1.destinataire
+FROM Message m1
+JOIN Message m2 ON m1.expediteur = m2.destinataire AND m1.destinataire = m2.expediteur
+WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
