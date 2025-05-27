@@ -5,10 +5,13 @@ PREPARE evenement_a_venir(INTEGER) AS
 SELECT nom
 FROM Evenement e
 JOIN Lieu l ON e.lieu = l.id
-JOIN Utilisateur u ON u.ville = l.ville 
-WHERE u.id_Utilisateur = $1 
-AND e.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
+WHERE e.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
 AND e.date_evenement >= CURRENT_DATE
+AND l.ville=(
+    SELECT ville 
+    FROM Utilisateur
+    WHERE id_Utilisateur = $1
+)
 ORDER BY e.prix ASC;
 
 -- 2. Auto-jointure ou jointure réflexive (jointure de deux copies d'une même table)
@@ -219,6 +222,42 @@ FROM (
 ) AS combined_results;
 
 -- 11. Requête récursive (par exemple pour calculer la prochaine date disponible pour un lieu très demandé)
+
+    --Plus courte distance d'amitié entre deux personnes Facebook
+PREPARE distance(INTEGER,INTEGER) AS
+WITH RECURSIVE parcours(current_id, chemin, distance) AS (
+  SELECT user1 AS current_id,
+    ARRAY[user1] AS chemin,
+    0 AS distance
+  FROM Amitie
+  WHERE user1 = $1
+
+  UNION
+
+  SELECT 
+    CASE 
+      WHEN a.user1 = p.current_id THEN a.user2
+      ELSE a.user1
+    END AS current_id,
+    chemin || CASE 
+                WHEN a.user1 = p.current_id THEN a.user2
+                ELSE a.user1
+              END,
+    distance + 1
+  FROM parcours p
+  JOIN Amitie a ON a.user1 = p.current_id OR a.user2 = p.current_id
+  WHERE NOT (
+    CASE 
+      WHEN a.user1 = p.current_id THEN a.user2
+      ELSE a.user1
+    END = ANY(chemin)
+  )
+)
+SELECT distance
+FROM parcours
+WHERE current_id = $2
+ORDER BY distance
+LIMIT 1;
 
 -- 12. Requête utilisant du fenêtrage
 

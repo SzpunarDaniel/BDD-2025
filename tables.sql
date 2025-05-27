@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS Utilisateur, Compte, Compte_facebook, Compte_fnac, Amitie, Groupe_facebook, Appartenance_groupe, Achat, Produit, Profil_BigMatch, Message, Interaction, Participation, Evenement, Lieu, Genre, Orientation, Compatibilite, Tag
+
 CREATE TABLE Utilisateur (
     id_Utilisateur SERIAL PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
