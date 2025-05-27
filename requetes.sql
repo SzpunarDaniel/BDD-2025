@@ -239,7 +239,32 @@ LIMIT 1;
 
 -- 12. Requête utilisant du fenêtrage
 
--- Évolution mensuelle du nbre de matchs par ville (à faire)
+-- Résumer l'activité des messages d'un utilisateur
+
+SELECT 
+    p.pseudonyme,
+    p.date_inscription,
+    COUNT(m.expediteur) AS nombre_messages_envoyes,
+    COUNT(i.user1) AS nombre_likes_envoyes,
+    COUNT(DISTINCT part.id_evenement) AS nombre_evenements_participes,
+    -- Classement des utilisateurs par nombre de messages
+    RANK() OVER (ORDER BY COUNT(m.expediteur) DESC) AS classement_activite_messagerie,
+    -- Pourcentage des messages par rapport au total
+    ROUND(COUNT(m.expediteur) * 100.0 / SUM(COUNT(m.expediteur)) OVER (), 2) AS pourcentage_messages_totaux,
+    -- Comparaison avec la moyenne des messages par utilisateur
+    COUNT(m.expediteur) - AVG(COUNT(m.expediteur)) OVER () AS difference_moyenne_messages
+FROM 
+    Profil_BigMatch p
+LEFT JOIN 
+    Message m ON p.pseudonyme = m.expediteur
+LEFT JOIN 
+    Interaction i ON p.pseudonyme = i.user1 AND i.valeur = 'Like'
+LEFT JOIN 
+    Participation part ON p.pseudonyme = part.pseudonyme
+GROUP BY 
+    p.pseudonyme, p.date_inscription
+ORDER BY 
+    nombre_messages_envoyes DESC;
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Match Parfait (tous les tags exactement identiques + au moins 5 événements en commun intéressés)
