@@ -162,6 +162,31 @@ CREATE TABLE Compatibilite (
     PRIMARY KEY (orientation_ID, genre_source_ID, genre_cible_ID)
 );
 
+CREATE TABLE Tag (
+    table_concernee VARCHAR(50) NOT NULL CHECK (
+        table_concernee IN (
+            'Profil_BigMatch',
+            'Evenement',
+            'Produit',
+            'Compte_Facebook',
+            'Groupe_Facebook'
+        )
+    ),
+    id_Taggeur INTEGER NOT NULL,
+    nom VARCHAR(100) NOT NULL,
+    
+    -- Contrainte d'intégrité conditionnelle
+    CONSTRAINT fk_taggeur CHECK (
+        (Table_concernée = 'Profil_BigMatch' AND id_Taggeur IN (SELECT id_Profil FROM Profil_BigMatch)) OR
+        (Table_concernée = 'Evenement' AND id_Taggeur IN (SELECT id_Evenement FROM Evenement)) OR
+        (Table_concernée = 'Produit' AND id_Taggeur IN (SELECT id FROM Produit)) OR
+        (Table_concernée = 'Compte_Facebook' AND id_Taggeur IN (SELECT id_Compte FROM Compte_facebook)) OR
+        (Table_concernée = 'Groupe_Facebook' AND id_Taggeur IN (SELECT id_Groupe FROM Groupe_facebook))
+    )
+
+    PRIMARY KEY(table_concernee, id_taggeur)
+);
+
 CREATE OR REPLACE FUNCTION nettoyage_tags_apres_supp()
 RETURNS TRIGGER AS $$
 BEGIN

@@ -181,24 +181,24 @@ ORDER BY pseudonyme;
 -- 10. Deux requêtes qui renverraient le même résultat sans NULLs mais donnent des résultats différents avec NULLs:
 --     a) Première version
 
-SELECT u.id_Utilisateur, u.email
+SELECT u.id_Utilisateur, u.email, cf.pseudonyme
 FROM Utilisateur u
 JOIN Compte_facebook cf ON u.email = cf.email
 WHERE cf.nb_amis > 1
 UNION
-SELECT u.id_Utilisateur, u.email
+SELECT u.id_Utilisateur, u.email, cn.id_Client
 FROM Utilisateur u
 JOIN Compte_fnac cn ON u.email = cn.email
 WHERE cn.points_fidelite > 1;
 
 --     b) Deuxième version (donne un résultat différent à cause des NULLs)
 
-SELECT u.id_Utilisateur, u.email
+SELECT u.id_Utilisateur, u.email, cf.pseudonyme
 FROM Utilisateur u
 JOIN Compte_facebook cf ON u.email = cf.email
 WHERE cf.nb_amis > 1
 UNION ALL
-SELECT u.id_Utilisateur, u.email
+SELECT u.id_Utilisateur, u.email, cn.id_Client
 FROM Utilisateur u
 JOIN Compte_fnac cn ON u.email = cn.email
 WHERE cn.points_fidelite > 1;

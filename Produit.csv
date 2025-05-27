@@ -1,0 +1,21 @@
+id,type_produit,titre,auteur,genre,prix
+1,Livre,Le Petit Prince,Antoine de Saint-Exupéry,Littérature,12.99
+2,Livre,1984,George Orwell,Science-fiction,9.99
+3,CD,Abbey Road,The Beatles,Musique,15.50
+4,DVD,Inception,Christopher Nolan,Science-fiction,18.00
+5,Livre,Harry Potter à l'école des sorciers,J.K. Rowling,Fantastique,19.99
+6,Jeu vidéo,The Witcher 3,CD Projekt,Jeu vidéo,49.99
+7,CD,Dark Side of the Moon,Pink Floyd,Musique,22.00
+8,Livre,La Peste,Albert Camus,Littérature,14.99
+9,DVD,The Matrix,The Wachowskis,Science-fiction,12.50
+10,Jeu vidéo,Red Dead Redemption 2,Rockstar Games,Jeu vidéo,59.99
+11,Livre,Le Seigneur des Anneaux,J.R.R. Tolkien,Fantasy,29.99
+12,Livre,Le Meilleur des Mondes,Aldous Huxley,Science-fiction,10.99
+13,CD,Thriller,Michael Jackson,Musique,14.99
+14,DVD,Gladiator,Ridley Scott,Historique,9.99
+15,Livre,Les Misérables,Victor Hugo,Littérature,21.00
+16,Jeu vidéo,The Last of Us,Naughty Dog,Jeu vidéo,39.99
+17,Livre,Le Comte de Monte-Cristo,Alexandre Dumas,Aventure,18.50
+18,CD,Back in Black,AC/DC,Rock,16.99
+19,DVD,Interstellar,Christopher Nolan,Science-fiction,15.00
+20,Jeu vidéo,God of War,Santa Monica Studio,Jeu vidéo,39.99
