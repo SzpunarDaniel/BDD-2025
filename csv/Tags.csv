@@ -1,0 +1,197 @@
+table_concernee,id_Taggeur,nom
+Profil_BigMatch,Alice_23,Musique
+Profil_BigMatch,Alice_23,Voyages
+Profil_BigMatch,Bob_67,Compagne
+Profil_BigMatch,Carla_89,Animaux
+Profil_BigMatch,Carla_89,Nature
+Profil_BigMatch,Carla_89,Littérature
+Profil_BigMatch,David_56,Relation sérieuse
+Profil_BigMatch,Eva_22,Cinéma
+Profil_BigMatch,Eva_22,Art contemporain
+Profil_BigMatch,Frank_91,Discussions profondes
+Profil_BigMatch,Gina_44,Musique Rock
+Profil_BigMatch,Gina_44,Cuisine
+Profil_BigMatch,Hugo_73,Complicité
+Profil_BigMatch,Isabelle_55,Sport
+Profil_BigMatch,Isabelle_55,Sorties en famille
+Profil_BigMatch,Jack_88,Films
+Profil_BigMatch,Jack_88,Restaurants
+Profil_BigMatch,Karen_72,Art
+Profil_BigMatch,Karen_72,Littérature
+Profil_BigMatch,Luca_33,Musique électronique
+Profil_BigMatch,Luca_33,Randonnées
+Profil_BigMatch,Mia_21,Photographie
+Profil_BigMatch,Mia_21,Voyages
+Profil_BigMatch,Nicolas_64,Jeux vidéo
+Profil_BigMatch,Nicolas_64,Science-fiction
+Profil_BigMatch,Olivia_28,Arts
+Profil_BigMatch,Olivia_28,Nature
+Profil_BigMatch,Olivia_28,Sorties en famille
+Profil_BigMatch,Paul_47,Joie
+Profil_BigMatch,Paul_47,Calme
+Profil_BigMatch,Quentin_62,Technologie
+Profil_BigMatch,Quentin_62,Programmation
+Profil_BigMatch,Rita_54,Séries télé
+Profil_BigMatch,Samuël_40,Nature
+Profil_BigMatch,Samuël_40,Repas
+Profil_BigMatch,Tina_30,Animaux
+Profil_BigMatch,Tina_30,Randonnées
+Profil_BigMatch,Ugo_50,Sport
+Profil_BigMatch,Ugo_50,Films d'action
+Profil_BigMatch,Valérie_27,Cuisine
+Profil_BigMatch,Valérie_27,Voyages
+Profil_BigMatch,William_45,Cinéma
+Profil_BigMatch,William_45,Philosophie
+Profil_BigMatch,Xenia_32,Littérature
+Profil_BigMatch,Xenia_32,Art moderne
+Profil_BigMatch,Yannick_60,Sorties culturelles
+Profil_BigMatch,Yannick_60,Livres
+Profil_BigMatch,Zoe_20,Danse
+Profil_BigMatch,Zoe_20,Musique latino
+Profil_BigMatch,Adeline_38,Nature
+Profil_BigMatch,Adeline_38,Photographie
+Profil_BigMatch,Adeline_38,Voyages en solo
+Profil_BigMatch,Bastien_66,Sport
+Profil_BigMatch,Bastien_66,Technologie
+Profil_BigMatch,Clara_59,Humour
+Profil_BigMatch,Clara_59,Aventure
+Profil_BigMatch,Denis_25,Lecture
+Profil_BigMatch,Denis_25,Randonnée
+Profil_BigMatch,Denis_25,Soirées entre amis
+Profil_BigMatch,Elisa_34,Théâtre
+Profil_BigMatch,Elisa_34,Danse contemporaine
+Profil_BigMatch,Fabien_46,Rencontres
+Profil_BigMatch,Fabien_46,Discussions
+Profil_BigMatch,Géraldine_48,Sorties entre amis
+Profil_BigMatch,Géraldine_48,Discussions profondes
+Profil_BigMatch,Hubert_29,Musique
+Profil_BigMatch,Hubert_29,Cinéma
+Profil_BigMatch,Hubert_29,Balades en forêt
+Profil_BigMatch,Ingrid_31,Mode
+Profil_BigMatch,Ingrid_31,Culture contemporaine
+Profil_BigMatch,Julien_58,Jeux vidéo
+Profil_BigMatch,Julien_58,Films
+Profil_BigMatch,Julien_58,Science-fiction
+Profil_BigMatch,Katia_63,Yoga
+Profil_BigMatch,Katia_63,Méditation
+Profil_BigMatch,Louis_39,Astronomie
+Profil_BigMatch,Louis_39,Sports de glisse
+Profil_BigMatch,Mélanie_50,Activités créatives
+Profil_BigMatch,Mélanie_50,Art
+Profil_BigMatch,Nadine_61,Musique classique
+Profil_BigMatch,Nadine_61,Musées
+Profil_BigMatch,Oscar_35,Voyages
+Profil_BigMatch,Oscar_35,Découvertes
+Profil_BigMatch,Pascale_41,Cuisine
+Profil_BigMatch,Pascale_41,Photographie
+Profil_BigMatch,Quentin_53,Jeux de société
+Profil_BigMatch,Quentin_53,Sport
+Profil_BigMatch,Renud_57,Culture
+Profil_BigMatch,Renaud_57,Philosophie
+Profil_BigMatch,Sophie_65,Danse
+Profil_BigMatch,Sophie_65,Films romantiques
+Profil_BigMatch,Tristan_69,Voyages
+Profil_BigMatch,Tristan_69,Discussions sur l'univers
+Profil_BigMatch,Ursula_70,Jardinage
+Profil_BigMatch,Ursula_70,Animaux
+Profil_BigMatch,Véronique_71,Nature
+Profil_BigMatch,Véronique_71,Musique
+Profil_BigMatch,Willy_68,Théâtre
+Profil_BigMatch,Willy_68,Soirées cinéma entre amis
+Profil_BigMatch,Xander_74,Aventure
+Profil_BigMatch,Xander_74,Rencontres
+Profil_BigMatch,Yasmina_75,Culture japonaise
+Profil_BigMatch,Yasmina_75,Manga
+Profil_BigMatch,Zacharie_76,Romans
+Profil_BigMatch,Zacharie_76,Cafés littéraires
+Evenement,1,Jazz
+Evenement,1,Concert
+Evenement,2,Théâtre
+Evenement,2,Tartuffe
+Evenement,3,Art contemporain
+Evenement,3,Exposition
+Evenement,4,Marché
+Evenement,4,Produits locaux
+Evenement,5,Classique
+Evenement,5,Piano
+Evenement,6,80s
+Evenement,6,Dansante
+Evenement,7,Intelligence artificielle
+Evenement,7,Conférence
+Evenement,8,Poterie
+Evenement,8,Atelier
+Evenement,9,Photographies
+Evenement,9,Exposition
+Evenement,10,Dîner gastronomique
+Evenement,10,Chef étoilé
+Evenement,11,Théâtre
+Evenement,11,Les Misérables
+Evenement,12,Cinéma
+Evenement,12,Film en plein air
+Evenement,13,Mode
+Evenement,13,Salon
+Evenement,14,Marathon
+Evenement,14,Course
+Evenement,15,Cocktail
+Evenement,15,Networking
+Evenement,16,Fleurs
+Evenement,16,Marché
+Evenement,17,Rock
+Evenement,17,Concert
+Evenement,18,Architecture moderne
+Evenement,18,Conférence
+Evenement,19,Musique électronique
+Evenement,19,Festival
+Evenement,20,Films
+Evenement,20,Soirée pyjama
+Evenement,21,Cuisine italienne
+Evenement,21,Atelier
+Evenement,22,Réalité virtuelle
+Evenement,22,Exposition interactive
+Evenement,23,Jazz
+Evenement,23,Festival
+Evenement,24,Théâtre
+Evenement,24,Cyrano de Bergerac
+Evenement,25,Arts de la rue
+Evenement,25,Festival
+Evenement,26,Développement personnel
+Evenement,26,Conférence
+Evenement,27,Dîner romantique
+Evenement,27,Amoureux
+Evenement,28,Années 90
+Evenement,28,Soirée
+Evenement,29,Auto
+Evenement,29,Salon
+Evenement,30,Bio
+Evenement,30,Marché
+Evenement,31,Sculptures en métal
+Evenement,31,Exposition
+Evenement,32,Karaoké
+Evenement,32,Soirée
+Evenement,33,Le Misanthrope
+Evenement,33,Théâtre
+Evenement,34,Livres
+Evenement,34,Marché
+Evenement,35,Dessin
+Evenement,35,Atelier
+Evenement,36,Acoustique
+Evenement,36,Concert
+Evenement,37,Halloween
+Evenement,37,Soirée
+Evenement,38,Livres enfants
+Evenement,38,Festival
+Evenement,39,Méditerranéen
+Evenement,39,Dîner
+Evenement,40,Espace
+Evenement,40,Exposition
+Evenement,41,Climat
+Evenement,41,Conférence
+Evenement,42,Comédie musicale
+Evenement,42,La Belle et la Bête
+Evenement,43,Dégustation de vins
+Evenement,43,Soirée
+Evenement,44,Musique baroque
+Evenement,44,Concert
+Evenement,45,Cinéma
+Evenement,45,Festival en plein air
+
