@@ -193,24 +193,24 @@ CREATE TABLE Tag (
             'Groupe_Facebook'
         )
     ),
-    id_Taggeur INTEGER NOT NULL,
+    id_Taggeur VARCHAR(100) NOT NULL,
     nom VARCHAR(100) NOT NULL,
-    PRIMARY KEY(table_concernee, id_taggeur)
+    PRIMARY KEY(table_concernee, id_taggeur, nom)
 );
 
 CREATE OR REPLACE FUNCTION nettoyage_tags_apres_supp()
 RETURNS TRIGGER AS $$
 BEGIN
     IF TG_TABLE_NAME = 'Profil_Bigmatch' THEN
-        DELETE FROM Tag WHERE table_concernee = 'Profil_BigMatch' AND id_Taggeur = OLD.id_Profil;
+        DELETE FROM Tag WHERE table_concernee = 'Profil_BigMatch' AND id_Taggeur = OLD.pseudonyme;
     ELSIF TG_TABLE_NAME = 'Evenement' THEN
-        DELETE FROM Tag WHERE table_concernee = 'Evenement' AND id_Taggeur = OLD.id_Evenement;
+        DELETE FROM Tag WHERE table_concernee = 'Evenement' AND id_Taggeur = OLD.id_Evenement::INTEGER;
     ELSIF TG_TABLE_NAME = 'Produit' THEN
-        DELETE FROM Tag WHERE table_concernee = 'Produit' AND id_Taggeur = OLD.id;
+        DELETE FROM Tag WHERE table_concernee = 'Produit' AND id_Taggeur = OLD.id::INTEGER;
     ELSIF TG_TABLE_NAME = 'Compte_Facebook' THEN
-        DELETE FROM Tag WHERE table_concernee = 'Compte_Facebook' AND id_Taggeur = OLD.id_Compte;
+        DELETE FROM Tag WHERE table_concernee = 'Compte_Facebook' AND id_Taggeur = OLD.id_Compte::INTEGER;
     ELSIF TG_TABLE_NAME = 'Groupe_Facebook' THEN
-        DELETE FROM Tag WHERE table_concernee = 'Groupe_Facebook' AND id_Taggeur = OLD.id_Groupe;
+        DELETE FROM Tag WHERE table_concernee = 'Groupe_Facebook' AND id_Taggeur = OLD.id_Groupe::INTEGER;
     END IF;
     RETURN OLD;
 END;
@@ -220,23 +220,23 @@ CREATE OR REPLACE FUNCTION check_tag_referential_integrity()
 RETURNS TRIGGER AS $$
 BEGIN
     IF NEW.table_concernee = 'Profil_BigMatch' THEN
-        IF NOT EXISTS (SELECT 1 FROM Profil_BigMatch WHERE id_Profil = NEW.id_Taggeur) THEN
+        IF NOT EXISTS (SELECT 1 FROM Profil_BigMatch WHERE pseudonyme = NEW.id_Taggeur) THEN
             RAISE EXCEPTION 'ID % n''existe pas dans Profil_BigMatch', NEW.id_Taggeur;
         END IF;
     ELSIF NEW.table_concernee = 'Evenement' THEN
-        IF NOT EXISTS (SELECT 1 FROM Evenement WHERE id_Evenement = NEW.id_Taggeur) THEN
+        IF NOT EXISTS (SELECT 1 FROM Evenement WHERE id_Evenement = NEW.id_Taggeur::INTEGER) THEN
             RAISE EXCEPTION 'ID % n''existe pas dans Evenement', NEW.id_Taggeur;
         END IF;
     ELSIF NEW.table_concernee = 'Produit' THEN
-        IF NOT EXISTS (SELECT 1 FROM Produit WHERE id = NEW.id_Taggeur) THEN
+        IF NOT EXISTS (SELECT 1 FROM Produit WHERE id = NEW.id_Taggeur::INTEGER) THEN
             RAISE EXCEPTION 'ID % n''existe pas dans Produit', NEW.id_Taggeur;
         END IF;
     ELSIF NEW.table_concernee = 'Compte_Facebook' THEN
-        IF NOT EXISTS (SELECT 1 FROM Compte_facebook WHERE id_Compte = NEW.id_Taggeur) THEN
+        IF NOT EXISTS (SELECT 1 FROM Compte_facebook WHERE id_Compte = NEW.id_Taggeur::INTEGER) THEN
             RAISE EXCEPTION 'ID % n''existe pas dans Compte_Facebook', NEW.id_Taggeur;
         END IF;
     ELSIF NEW.table_concernee = 'Groupe_Facebook' THEN
-        IF NOT EXISTS (SELECT 1 FROM Groupe_facebook WHERE id_Groupe = NEW.id_Taggeur) THEN
+        IF NOT EXISTS (SELECT 1 FROM Groupe_facebook WHERE id_Groupe = NEW.id_Taggeur::INTEGER) THEN
             RAISE EXCEPTION 'ID % n''existe pas dans Groupe_Facebook', NEW.id_Taggeur;
         END IF;
     ELSE
