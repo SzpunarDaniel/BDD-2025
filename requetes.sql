@@ -1,11 +1,11 @@
 -- 1. Requête qui porte sur au moins trois tables
 
-    --Tout les évenements qui ont lieu dans ta ville dans la prochaine semaine trié par prix
+    --Tout les évenements qui ont lieu dans ta ville dans le prochain mois trié par prix
 PREPARE evenement_a_venir(INTEGER) AS
 SELECT nom
 FROM Evenement e
 JOIN Lieu l ON e.lieu = l.id
-WHERE e.date_evenement <= CURRENT_DATE + INTERVAL '7 days' 
+WHERE e.date_evenement <= CURRENT_DATE + INTERVAL '30 days' 
 AND e.date_evenement >= CURRENT_DATE
 AND l.ville=(
     SELECT ville 
@@ -33,11 +33,12 @@ WHERE NOT EXISTS (
     SELECT 1
     FROM Participation p
     JOIN Profil_BigMatch pb ON p.pseudonyme = pb.pseudonyme
-    JOIN Utilisateur u ON p.email = u.email
+    JOIN Utilisateur u ON pb.email = u.email
     WHERE p.id_Evenement = e.id_Evenement
     AND EXTRACT(YEAR FROM AGE(u.date_naissance)) >= 30
 )
-AND e.date_evenement > CURRENT_DATE;
+AND e.date_evenement > CURRENT_DATE
+GROUP BY e.id_Evenement;
 
 -- 4. Sous-requête dans le FROM
     
@@ -125,7 +126,7 @@ LIMIT 10;
 
     --Selectionne les fantômes : personnes n'ayant aucune interaction et aucune participation à un évenement 
 PREPARE fantome AS
-SELECT u.id_Utilisateur
+SELECT u.prenom, u.nom
 FROM Utilisateur u
 JOIN Profil_BigMatch p ON u.email = p.email
 LEFT JOIN Interaction i ON p.pseudonyme = i.user1
