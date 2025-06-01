@@ -2,7 +2,7 @@
 
     --Tout les évenements qui ont lieu dans ta ville dans le prochain mois trié par prix
 PREPARE evenement_a_venir(INTEGER) AS
-SELECT nom
+SELECT e.nom
 FROM Evenement e
 JOIN Lieu l ON e.lieu = l.id
 WHERE e.date_evenement <= CURRENT_DATE + INTERVAL '30 days' 
@@ -140,23 +140,23 @@ WHERE i.user1 IS NULL
 PREPARE interesse_meme_tag_a AS
 SELECT DISTINCT 
     pb.pseudonyme,
-    t.tag AS tag_commun
+    t.nom AS tag_commun
 FROM Profil_BigMatch pb
 JOIN Participation p ON pb.pseudonyme = p.pseudonyme AND p.statut = 'Interesse'
-JOIN Tag t ON t.table_concernee = 'Evenement' AND t.id_Taggeur = p.id_Evenement
+JOIN Tag t ON t.table_concernee = 'Evenement' AND t.id_Taggeur::int = p.id_Evenement
 WHERE NOT EXISTS (
     -- Vérifie qu'il n'existe pas d'événement intéressé qui n'a pas ce tag
     SELECT 1
     FROM Participation p2
-    JOIN Tag t2 ON t2.table_concernee = 'Evenement' AND t2.id_Taggeur = p2.id_Evenement
+    JOIN Tag t2 ON t2.table_concernee = 'Evenement' AND t2.id_Taggeur::int = p2.id_Evenement
     WHERE p2.pseudonyme = pb.pseudonyme
     AND p2.statut = 'Interesse'
     AND NOT EXISTS (
         SELECT 1
         FROM Tag t3
         WHERE t3.table_concernee = 'Evenement' 
-        AND t3.id_Taggeur = p2.id_Evenement
-        AND t3.tag = t.tag
+        AND t3.id_Taggeur::int = p2.id_Evenement
+        AND t3.nom = t.nom
     )
 )
 AND EXISTS (
@@ -173,19 +173,19 @@ PREPARE interesse_meme_tag_b AS
 WITH tags_par_utilisateur AS (
     SELECT 
         pb.pseudonyme,
-        t.tag,
+        t.nom,
         COUNT(DISTINCT p.id_Evenement) AS nb_evenements_avec_tag,
         COUNT(DISTINCT p2.id_Evenement) AS nb_evenements_total
     FROM Profil_BigMatch pb
     JOIN Participation p ON pb.pseudonyme = p.pseudonyme AND p.statut = 'Interesse'
-    JOIN Tag t ON t.table_concernee = 'Evenement' AND t.id_Taggeur = p.id_Evenement
+    JOIN Tag t ON t.table_concernee = 'Evenement' AND t.id_Taggeur::int = p.id_Evenement
     JOIN Participation p2 ON pb.pseudonyme = p2.pseudonyme AND p2.statut = 'Interesse'
-    GROUP BY pb.pseudonyme, t.tag
+    GROUP BY pb.pseudonyme, t.nom
     HAVING COUNT(DISTINCT p.id_Evenement) > 0
 )
 SELECT 
     pseudonyme,
-    tag AS tag_commun
+    nom AS tag_commun
 FROM tags_par_utilisateur
 WHERE nb_evenements_avec_tag = nb_evenements_total
 ORDER BY pseudonyme;
@@ -307,7 +307,7 @@ utilisateur_cible AS (
 tags_autres_utilisateurs AS (
     SELECT 
         p.pseudonyme,
-        t.tag,
+        t.nom,
         COUNT(*) OVER (PARTITION BY p.pseudonyme) AS nb_tags,
         g.id AS genre_id
     FROM Profil_BigMatch p
@@ -317,8 +317,8 @@ tags_autres_utilisateurs AS (
     JOIN utilisateur_cible uc ON 1=1
     JOIN Compatibilite c ON (
         c.orientation_ID = uc.orientation_id
-        AND c.genre_1_ID = uc.genre_id
-        AND c.genre_2_ID = g.id
+        AND c.genre_source_ID = uc.genre_id
+        AND c.genre_cible_ID = g.id
         AND c.compatibilite = TRUE
     )
     WHERE p.pseudonyme != $1
@@ -330,10 +330,10 @@ utilisateurs_memes_tags AS (
         a.pseudonyme,
         a.genre_id
     FROM tags_autres_utilisateurs a
-    LEFT JOIN tags_utilisateur u ON a.tag = u.tag
+    LEFT JOIN tags_utilisateur u ON a.nom = u.nom
     GROUP BY a.pseudonyme, a.nb_tags, a.genre_id
-    HAVING COUNT(u.tag) = (SELECT COUNT(*) FROM tags_utilisateur)
-    AND COUNT(a.tag) = (SELECT COUNT(*) FROM tags_utilisateur)
+    HAVING COUNT(u.nom) = (SELECT COUNT(*) FROM tags_utilisateur)
+    AND COUNT(a.nom) = (SELECT COUNT(*) FROM tags_utilisateur)
 ),
 
 -- Événements communs intéressés
@@ -354,7 +354,6 @@ evenements_communs AS (
 -- Résultat final enrichi
 SELECT 
     u.pseudonyme,
-    u.description_utilisateur,
     g.libelle AS genre,
     g.pronom,
     ec.nb_evenements_communs,
@@ -378,110 +377,8 @@ WHERE ec.nb_evenements_communs >= 5
 ORDER BY ec.nb_evenements_communs DESC, u.pseudonyme;
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Rencontres manquées
-PREPARE rencontres_manquees AS
 
-WITH 
--- Informations sur les orientations et genres
-orientation_info AS (
-    SELECT 
-        o.id AS orientation_id,
-        o.libelle AS orientation,
-        g1.id AS genre1_id,
-        g1.libelle AS genre1,
-        g2.id AS genre2_id,
-        g2.libelle AS genre2
-    FROM Compatibilite c
-    JOIN Orientation o ON c.orientation_ID = o.id
-    JOIN Genre g1 ON c.genre_1_ID = g1.id
-    JOIN Genre g2 ON c.genre_2_ID = g2.id
-    WHERE c.compatibilite = TRUE
-),
 
--- Paires d'utilisateurs ayant participé aux mêmes événements et compatibles
-paires_evenements_compatibles AS (
-    SELECT DISTINCT
-        p1.pseudonyme AS user1,
-        p2.pseudonyme AS user2,
-        p1.id_Evenement,
-        u1.orientation AS orientation1,
-        u2.orientation AS orientation2,
-        u1.genre AS genre1,
-        u2.genre AS genre2
-    FROM Participation p1
-    JOIN Participation p2 ON p1.id_Evenement = p2.id_Evenement
-    JOIN Utilisateur u1 ON p1.email = u1.email
-    JOIN Utilisateur u2 ON p2.email = u2.email
-    WHERE p1.pseudonyme < p2.pseudonyme
-    AND p1.statut = 'Inscrit'
-    AND p2.statut = 'Inscrit'
-    AND EXISTS (
-        SELECT 1 FROM orientation_info oi
-        WHERE oi.orientation = u1.orientation
-        AND oi.genre1 = u1.genre
-        AND oi.genre2 = u2.genre
-    )
-    AND EXISTS (
-        SELECT 1 FROM orientation_info oi
-        WHERE oi.orientation = u2.orientation
-        AND oi.genre1 = u2.genre
-        AND oi.genre2 = u1.genre
-    )
-),
-
--- Paires qui ne se sont pas likées
-paires_sans_like AS (
-    SELECT 
-        pec.user1,
-        pec.user2,
-        COUNT(pec.id_Evenement) AS nb_evenements_communs,
-        pec.orientation1,
-        pec.orientation2,
-        pec.genre1,
-        pec.genre2
-    FROM paires_evenements_compatibles pec
-    WHERE NOT EXISTS (
-        SELECT 1 FROM Interaction i 
-        WHERE (i.user1 = pec.user1 AND i.user2 = pec.user2)
-        OR (i.user1 = pec.user2 AND i.user2 = pec.user1)
-    )
-    GROUP BY pec.user1, pec.user2, pec.orientation1, pec.orientation2, pec.genre1, pec.genre2
-    HAVING COUNT(pec.id_Evenement) >= 2
-)
-
--- Résultat final enrichi
-SELECT 
-    ps.user1,
-    u1.description_utilisateur AS desc_user1,
-    ps.orientation1,
-    ps.genre1,
-    ps.user2,
-    u2.description_utilisateur AS desc_user2,
-    ps.orientation2,
-    ps.genre2,
-    ps.nb_evenements_communs,
-    STRING_AGG(e.nom, ', ' ORDER BY e.date_evenement) AS evenements_communs,
-    -- Score de compatibilité basé sur les événements communs et tags communs
-    (
-        SELECT COUNT(*) 
-        FROM Tag t1
-        JOIN Tag t2 ON t1.tag = t2.tag
-        WHERE t1.id_Taggeur = ps.user1 AND t1.table_concernee = 'Profil_BigMatch'
-        AND t2.id_Taggeur = ps.user2 AND t2.table_concernee = 'Profil_BigMatch'
-    ) AS tags_communs
-FROM paires_sans_like ps
-JOIN Profil_BigMatch u1 ON ps.user1 = u1.pseudonyme
-JOIN Profil_BigMatch u2 ON ps.user2 = u2.pseudonyme
-JOIN Participation p1 ON ps.user1 = p1.pseudonyme
-JOIN Participation p2 ON ps.user2 = p2.pseudonyme AND p1.id_Evenement = p2.id_Evenement
-JOIN Evenement e ON p1.id_Evenement = e.id_Evenement
-GROUP BY 
-    ps.user1, u1.description_utilisateur, ps.orientation1, ps.genre1,
-    ps.user2, u2.description_utilisateur, ps.orientation2, ps.genre2,
-    ps.nb_evenements_communs
-ORDER BY 
-    ps.nb_evenements_communs DESC,
-    tags_communs DESC
-LIMIT 20;
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- classement des tags des plus "attirants" aux plus repoussants
 PREPARE classement_tag AS
@@ -489,25 +386,25 @@ PREPARE classement_tag AS
 WITH 
 interactions_positives AS ( -- Interactions positives (likes et matchs)
     SELECT 
-        t.tag,
+        t.nom,
         COUNT(*) AS nb_positifs
     FROM Interaction i
     JOIN Tag t ON t.id_Taggeur = i.user2 AND t.table_concernee = 'Profil_BigMatch'
     WHERE i.valeur = 'Like'
-    GROUP BY t.tag
+    GROUP BY t.nom
 ),
 interactions_negatives AS ( -- Interactions négatives (dislikes)
     SELECT 
-        t.tag,
+        t.nom,
         COUNT(*) AS nb_negatifs
     FROM Interaction i
     JOIN Tag t ON t.id_Taggeur = i.user2 AND t.table_concernee = 'Profil_BigMatch'
     WHERE i.valeur = 'Dislike'
-    GROUP BY t.tag
+    GROUP BY t.nom
 ),
 tags_stats AS ( -- Tags avec statistiques
     SELECT 
-        t.tag,
+        t.nom,
         COALESCE(ip.nb_positifs, 0) AS nb_positifs,
         COALESCE(in_.nb_negatifs, 0) AS nb_negatifs,
         COALESCE(ip.nb_positifs, 0) + COALESCE(in_.nb_negatifs, 0) AS nb_total,
@@ -515,12 +412,12 @@ tags_stats AS ( -- Tags avec statistiques
             WHEN COALESCE(ip.nb_positifs, 0) + COALESCE(in_.nb_negatifs, 0) = 0 THEN 0
             ELSE COALESCE(ip.nb_positifs, 0) * 100.0 / (COALESCE(ip.nb_positifs, 0) + COALESCE(in_.nb_negatifs, 0))
         END AS taux_positif
-    FROM (SELECT DISTINCT tag FROM Tag WHERE table_concernee = 'Profil_BigMatch') t
-    LEFT JOIN interactions_positives ip ON t.tag = ip.tag
-    LEFT JOIN interactions_negatives in_ ON t.tag = in_.tag
+    FROM (SELECT DISTINCT nom FROM Tag WHERE table_concernee = 'Profil_BigMatch') t
+    LEFT JOIN interactions_positives ip ON t.nom = ip.nom
+    LEFT JOIN interactions_negatives in_ ON t.nom = in_.nom
 )
 SELECT -- Résultat final 
-    tag,
+    nom,
     nb_positifs,
     nb_negatifs,
     nb_total,
@@ -539,12 +436,10 @@ ORDER BY taux_positif DESC, nb_total DESC;
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Trouver les 10 meilleurs matchs potentiels en fonction des tags
-PREPARE top_match AS
-
 PREPARE meilleurs_matchs(VARCHAR) AS
 WITH 
 tags_utilisateur AS ( -- Tags de l'utilisateur cible
-    SELECT tag 
+    SELECT nom 
     FROM Tag 
     WHERE table_concernee = 'Profil_BigMatch' 
     AND id_Taggeur = $1
@@ -564,7 +459,7 @@ utilisateur_infos AS ( -- Informations sur l'utilisateur cible (orientation et g
 )
 SELECT -- Résultats avec filtrage par compatibilité
     p.pseudonyme, 
-    COUNT(DISTINCT t.tag) AS tags_communs,
+    COUNT(DISTINCT t.nom) AS tags_communs,
     u.description_utilisateur,
     u.ville,
     EXTRACT(YEAR FROM AGE(u.date_naissance)) AS age,
@@ -572,14 +467,14 @@ SELECT -- Résultats avec filtrage par compatibilité
     g.pronom
 FROM Profil_BigMatch p
 JOIN Tag t ON t.id_Taggeur = p.pseudonyme AND t.table_concernee = 'Profil_BigMatch'
-JOIN tags_utilisateur tu ON t.tag = tu.tag
+JOIN tags_utilisateur tu ON t.nom = tu.nom
 JOIN Utilisateur u ON p.email = u.email
 JOIN Genre g ON u.genre = g.libelle
 JOIN utilisateur_infos ui ON 1=1
 JOIN Compatibilite c ON (
     c.orientation_ID = ui.orientation_id
-    AND c.genre_1_ID = ui.genre_id
-    AND c.genre_2_ID = g.id
+    AND c.genre_source_ID = ui.genre_id
+    AND c.genre_cible_ID = g.id
     AND c.compatibilite = TRUE
 )
 WHERE p.pseudonyme != $1
