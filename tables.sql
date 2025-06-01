@@ -29,7 +29,7 @@ CREATE TABLE Utilisateur (
     nom VARCHAR(100),
     prenom VARCHAR(100),
     date_naissance DATE CHECK (date_naissance <= CURRENT_DATE - INTERVAL '18 years'),
-    nationalité VARCHAR(100),
+    nationalite VARCHAR(100),
     ville VARCHAR(100),
     orientation VARCHAR(100),
     genre VARCHAR(50),
@@ -111,7 +111,7 @@ CREATE TABLE Profil_BigMatch(
 CREATE TABLE Message(
     expediteur VARCHAR(100) NOT NULL,
     destinataire VARCHAR(100) NOT NULL,
-    contenu VARCHAR(500),
+    contenu TEXT,
     date_message TIMESTAMP,
     PRIMARY KEY(expediteur,destinataire),
     FOREIGN KEY (expediteur) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
