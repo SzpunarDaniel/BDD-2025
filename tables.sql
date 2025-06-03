@@ -112,7 +112,7 @@ CREATE TABLE Message(
     destinataire VARCHAR(100) NOT NULL,
     contenu TEXT,
     date_message TIMESTAMP,
-    PRIMARY KEY(expediteur,destinataire),
+    PRIMARY KEY(expediteur,destinataire,date_message),
     FOREIGN KEY (expediteur) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE,
     FOREIGN KEY (destinataire) REFERENCES Profil_BigMatch(pseudonyme) ON DELETE CASCADE
 );

@@ -259,9 +259,7 @@ SELECT
     -- Classement des utilisateurs par nombre de messages
     RANK() OVER (ORDER BY COUNT(m.expediteur) DESC) AS classement_activite_messagerie,
     -- Pourcentage des messages par rapport au total
-    ROUND(COUNT(m.expediteur) * 100.0 / SUM(COUNT(m.expediteur)) OVER (), 2) AS pourcentage_messages_totaux,
-    -- Comparaison avec la moyenne des messages par utilisateur
-    COUNT(m.expediteur) - AVG(COUNT(m.expediteur)) OVER () AS difference_moyenne_messages
+    ROUND(COUNT(m.expediteur) * 100.0 / SUM(COUNT(m.expediteur)) OVER (), 2) AS pourcentage_messages_totaux
 FROM 
     Profil_BigMatch p
 LEFT JOIN 
@@ -273,7 +271,8 @@ LEFT JOIN
 GROUP BY 
     p.pseudonyme, p.date_inscription
 ORDER BY 
-    nombre_messages_envoyes DESC;
+    nombre_messages_envoyes DESC
+LIMIT 10;
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Match Parfait (tous les tags exactement identiques + au moins 5 événements en commun intéressés)
@@ -380,7 +379,7 @@ PREPARE difference_age_max AS
 WITH matchs AS (
 SELECT i1.user1 AS utilisateur1, i2.user1 AS utilisateur2
 FROM Interaction i1
-JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1
+JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1 AND i1.user1 < i2.user1
 WHERE i1.valeur = 'Like' AND i2.valeur = 'Like'
 )
 SELECT 
@@ -523,7 +522,7 @@ ORDER BY nb_evenements DESC;
 
 ------------------------------------ Trouver les paires d'utilisateurs qui se sont envoyés des messages mutuellement.
 PREPARE discussion AS
-SELECT m1.expediteur, m1.destinataire
+SELECT DISTINCT m1.expediteur, m1.destinataire
 FROM Message m1
 JOIN Message m2 ON m1.expediteur = m2.destinataire AND m1.destinataire = m2.expediteur
 WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
