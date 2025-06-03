@@ -14,38 +14,5 @@ id, nom, ville, accessibilitePMR, nbParking, adresse
 13,Le Comptoir Marseillais,Marseille,TRUE,1,23 Quai des États-Unis
 14,Le Ruisseau Bleu,Toulouse,FALSE,6,44 Avenue du Volcan
 15,La Brasserie de Nice,Nice,TRUE,3,68 Boulevard de la Promenade
-16,Le Loft de Lille,Lille,FALSE,4,15 Rue de la Gare
-17,La Ferme Bordelaise,Bordeaux,TRUE,5,56 Rue des Vins
-18,L'Usine à Musique,Nantes,FALSE,2,77 Rue du Stade
-19,La Citadelle Strasbourg,Strasbourg,TRUE,6,88 Rue du Marché
-20,Le Pavillon Rennes,Rennes,FALSE,8,34 Rue de la Ville
-21,Le Bateau Lyonnais,Lyon,TRUE,2,13 Quai de la Saône
-22,L'Arcade Parisienne,Paris,FALSE,7,25 Avenue Montaigne
-23,La Pêcherie Marseillaise,Marseille,TRUE,9,56 Rue du Port
-24,Le Phare Toulousain,Toulouse,FALSE,6,98 Rue de l'Aéroplane
-25,La Bastide de Nice,Nice,TRUE,7,32 Avenue du Mercantour
-26,Le Club des 4 Saisons,Lille,FALSE,2,54 Rue du Mouton
-27,L'Artisan Bordelais,Bordeaux,TRUE,1,44 Rue de la Bourse
-28,L'Atelier Nantais,Nantes,FALSE,4,22 Rue des Alizés
-29,Le Domaine de Strasbourg,Strasbourg,TRUE,3,67 Rue des Bains
-30,Le Café de la Place,Rennes,FALSE,5,16 Place de la République
-31,Le Parc des Lumières,Lyon,TRUE,4,71 Rue de la Paix
-32,Le Hall Parisien,Paris,FALSE,9,82 Boulevard des Invalides
-33,La Péniche Marseillaise,Marseille,TRUE,6,35 Quai des Belges
-34,Le Château Toulousain,Toulouse,FALSE,2,12 Rue des Tuileries
-35,La Villa de Nice,Nice,TRUE,3,47 Rue de l'Opéra
-36,La Maison des Flandres,Lille,FALSE,7,56 Rue des Coteaux
-37,La Terrasse Bordelaise,Bordeaux,TRUE,5,101 Rue des Palmiers
-38,Le Parc Nautique,Nantes,FALSE,3,89 Rue de l'Atlantique
-39,Le Comptoir de Strasbourg,Strasbourg,TRUE,4,42 Rue du Maréchal
-40,Le Marché des Halles,Rennes,FALSE,6,23 Rue des Érables
-41,Le Café du Vieux Lyon,Lyon,TRUE,3,68 Rue du Bon Pasteur
-42,La Cité Parisienne,Paris,FALSE,5,73 Rue de la République
-43,Le Miroir Marseillais,Marseille,TRUE,4,25 Rue de la Canebière
-44,Le Petit Jardin,Toulouse,FALSE,2,56 Rue des Arcades
-45,La Brise Niçoise,Nice,TRUE,8,33 Rue de la Baie
-46,Le Passage de Lille,Lille,FALSE,1,17 Rue des Fleurs
-47,La Maison de Bordeaux,Bordeaux,TRUE,6,49 Rue de la Lune
-48,Le Comptoir de Nantes,Nantes,FALSE,4,27 Rue du Fleuve
-49,Le Studio de Strasbourg,Strasbourg,TRUE,9,13 Rue des Etoiles
-50,La Plage de Rennes,Rennes,FALSE,3,81 Rue du Port
+16,Stade de France,Paris,TRUE,80000,555 rue du Concert
+17,Sophie Germain,Paris,TRUE,2,Pl. Aurélie Nemours

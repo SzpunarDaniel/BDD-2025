@@ -20,3 +20,5 @@ id_Evenement,lieu,date_evenement,horaire,type_evenement,nom,capacite_max,prix,de
 19,10,2025-07-18,14:00:00,Festival,"Festival de musique électronique",500,50.00,"Un week-end avec les meilleurs DJs du monde dans une ambiance électro."
 20,13,2025-07-20,22:00:00,Soirée,"Soirée pyjama et films",30,5.00,"Une soirée relax avec des films cultes,des snacks et une ambiance décontractée."
 21,2,2025-07-22,18:30:00,Atelier,"Atelier de cuisine italienne",20,60.00,"Apprenez à préparer des plats italiens traditionnels avec un chef local."
+22,16,2025-07-26,22:00:00,Concert,"Kaaris - Or Noir",30000,5.00,"Une soirée relax avec notre grand poète"
+23,17,2025-06-09,10:30:00,Conférence,"Soutenance de base de données",2,0.00,"Inventons un monde à base de requềtes SQL (rendre ses amis tout petits)"
