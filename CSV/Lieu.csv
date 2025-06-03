@@ -16,3 +16,11 @@ id, nom, ville, accessibilitePMR, nbParking, adresse
 15,La Brasserie de Nice,Nice,TRUE,3,68 Boulevard de la Promenade
 16,Stade de France,Paris,TRUE,80000,555 rue du Concert
 17,Sophie Germain,Paris,TRUE,2,Pl. Aurélie Nemours
+18,Palais des Beaux-Arts,Lille,TRUE,200,"Place de la République"
+19,Théâtre National,Strasbourg,TRUE,150,"Avenue de la Marseillaise"
+20,Parc des Princes,Paris,TRUE,2500,"24 Rue du Commandant-Guilbaud"
+21,Musée des Confluences,Lyon,TRUE,300,"86 Quai Perrache"
+22,Zénith de Toulouse,Toulouse,TRUE,1200,"11 Avenue Raymond Badiou"
+23,Opéra Garnier,Paris,TRUE,150,"Place de l'Opéra"
+24,Stade Vélodrome,Marseille,TRUE,3500,"3 Boulevard Michelet"
+25,Philharmonie de Paris,Paris,TRUE,600,"221 Avenue Jean Jaurès"

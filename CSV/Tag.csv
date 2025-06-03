@@ -1,4 +1,16 @@
 table_concernee,id_Taggeur,nom
+Profil_BigMatch,DanLeMaxiAllosaure,dinosaures
+Profil_BigMatch,DanLeMaxiAllosaure,musique
+Profil_BigMatch,DanLeMaxiAllosaure,humour
+Profil_BigMatch,DanLeMaxiAllosaure,lego
+Profil_BigMatch,DanLeMaxiAllosaure,noodles
+Profil_BigMatch,DanLeMaxiAllosaure,jeff bezos
+Profil_BigMatch,Marizz,dinosaures
+Profil_BigMatch,Marizz,musique
+Profil_BigMatch,Marizz,humour
+Profil_BigMatch,Marizz,lego
+Profil_BigMatch,Marizz,noodles
+Profil_BigMatch,Marizz,jeff bezos
 Evenement,1,Jazz
 Evenement,1,Concert
 Evenement,2,Théâtre

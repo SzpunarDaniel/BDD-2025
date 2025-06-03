@@ -351,8 +351,6 @@ evenements_communs AS (
 -- Résultat final enrichi
 SELECT 
     u.pseudonyme,
-    g.libelle AS genre,
-    g.pronom,
     ec.nb_evenements_communs,
     (SELECT STRING_AGG(e.nom, ', ' ORDER BY e.date_evenement)
     FROM Participation p
@@ -369,8 +367,8 @@ SELECT
 FROM Profil_BigMatch u
 JOIN evenements_communs ec ON u.pseudonyme = ec.user2
 JOIN Utilisateur ut ON u.email = ut.email
-JOIN Genre g ON ut.genre = g.libelle
 WHERE ec.nb_evenements_communs >= 5
+GROUP BY u.pseudonyme, ec.nb_evenements_communs
 ORDER BY ec.nb_evenements_communs DESC, u.pseudonyme;
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Match avec la plus grosse différence d'âge 
