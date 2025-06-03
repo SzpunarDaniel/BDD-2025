@@ -284,7 +284,7 @@ PREPARE match_parfait(VARCHAR) AS
 WITH 
 -- Tags de l'utilisateur cible
 tags_utilisateur AS (
-    SELECT tag 
+    SELECT nom 
     FROM Tag 
     WHERE table_concernee = 'Profil_BigMatch' 
     AND id_Taggeur = $1
@@ -460,7 +460,6 @@ utilisateur_infos AS ( -- Informations sur l'utilisateur cible (orientation et g
 SELECT -- Résultats avec filtrage par compatibilité
     p.pseudonyme, 
     COUNT(DISTINCT t.nom) AS tags_communs,
-    u.description_utilisateur,
     u.ville,
     EXTRACT(YEAR FROM AGE(u.date_naissance)) AS age,
     g.libelle AS genre,
@@ -480,7 +479,6 @@ JOIN Compatibilite c ON (
 WHERE p.pseudonyme != $1
 GROUP BY 
     p.pseudonyme, 
-    u.description_utilisateur, 
     u.ville, 
     u.date_naissance,
     g.libelle,
