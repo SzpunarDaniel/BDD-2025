@@ -20,7 +20,7 @@ ORDER BY e.prix ASC;
 PREPARE all_match AS
 SELECT i1.user1 AS utilisateur1, i2.user1 AS utilisateur2
 FROM Interaction i1
-JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1
+JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1 AND i1.user1 < i2.user1
 WHERE i1.valeur = 'Like' AND i2.valeur = 'Like';
 
 -- 3. Sous-requête corrélée
@@ -207,8 +207,6 @@ SELECT g.ville, COUNT(*) AS total_utilisateurs
 FROM Utilisateur u
 RIGHT JOIN Lieu g ON u.ville = g.ville
 GROUP BY g.ville;
-
---     c) Version modifiée pour que les deux requêtes retournent le même résultat : not null ?
 
 -- 11. Requête récursive (par exemple pour calculer la prochaine date disponible pour un lieu très demandé)
 
@@ -532,7 +530,7 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 
 ------------------------------------- Execution des requêtes
 
---EXECUTE evenement_a_venir(INTEGER); -- 1. ID de l'utilisateur
+--EXECUTE evenement_a_venir(1); -- 1. ID de l'utilisateur
 --EXECUTE all_match; --2
 --EXECUTE evenement_moins_trentre_ans; --3
 --EXECUTE moyenne_tranche_age; --4
@@ -544,11 +542,11 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 --EXECUTE interesse_meme_tag_b; --10
 --EXECUTE nb_date_naissance_a; --11a
 --EXECUTE nb_date_naissance_b; --11b
---EXECUTE distance(INTEGER,INTEGER); --12 , ID de chaque personne entre qui faire le lien
+--EXECUTE distance(1,2); --12 , ID de chaque personne entre qui faire le lien
 --EXECUTE resumer; --13
---EXECUTE match_parfait(VARCHAR); --14 , pseudonyme de la personne concerncée
+--EXECUTE match_parfait('LuluParis'); --14 , pseudonyme de la personne concerncée
 --EXECUTE difference_age_max; --15
 --EXECUTE classement_tag; --16
---EXECUTE meilleurs_matchs(VARCHAR); --17 , pseudonyme de la personne concernée
+--EXECUTE meilleurs_matchs('LuluParis'); --17 , pseudonyme de la personne concernée
 --EXECUTE lieu_max_accessibles; --18
 --EXECUTE discussion; --19
