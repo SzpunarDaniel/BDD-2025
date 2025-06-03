@@ -378,24 +378,25 @@ ORDER BY ec.nb_evenements_communs DESC, u.pseudonyme;
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- Match avec la plus grosse différence d'âge 
 
-WITH matchs AS 
+PREPARE difference_age_max AS
+WITH matchs AS (
 SELECT i1.user1 AS utilisateur1, i2.user1 AS utilisateur2
 FROM Interaction i1
 JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1
 WHERE i1.valeur = 'Like' AND i2.valeur = 'Like'
-
+)
 SELECT 
     pb1.pseudonyme AS user1,
     pb2.pseudonyme AS user2,
     EXTRACT(YEAR FROM AGE(u1.date_naissance)) AS age_user1,
     EXTRACT(YEAR FROM AGE(u2.date_naissance)) AS age_user2,
     ABS(EXTRACT(YEAR FROM AGE(u1.date_naissance)) - EXTRACT(YEAR FROM AGE(u2.date_naissance))) AS difference_age
-FROM Match m
-JOIN Profil_BigMatch pb1 ON m.user1 = pb1.pseudonyme
+FROM matchs m
+JOIN Profil_BigMatch pb1 ON m.utilisateur1 = pb1.pseudonyme
 JOIN Compte c1 ON pb1.email = c1.email
 JOIN Utilisateur u1 ON c1.email = u1.email
 
-JOIN Profil_BigMatch pb2 ON m.user2 = pb2.pseudonyme
+JOIN Profil_BigMatch pb2 ON m.utilisateur2 = pb2.pseudonyme
 JOIN Compte c2 ON pb2.email = c2.email
 JOIN Utilisateur u2 ON c2.email = u2.email
 
@@ -528,3 +529,26 @@ SELECT m1.expediteur, m1.destinataire
 FROM Message m1
 JOIN Message m2 ON m1.expediteur = m2.destinataire AND m1.destinataire = m2.expediteur
 WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
+
+------------------------------------- Execution des requêtes
+
+--EXECUTE evenement_a_venir(INTEGER); -- 1. ID de l'utilisateur
+--EXECUTE all_match; --2
+--EXECUTE evenement_moins_trentre_ans; --3
+--EXECUTE moyenne_tranche_age; --4
+--EXECUTE evenement_prix_inferieur; --5
+--EXECUTE presque_capacite_max; --6
+--EXECUTE meilleur_rapport; --7
+--EXECUTE fantome; --8
+--EXECUTE interesse_meme_tag_a; --9
+--EXECUTE interesse_meme_tag_b; --10
+--EXECUTE nb_date_naissance_a; --11a
+--EXECUTE nb_date_naissance_b; --11b
+--EXECUTE distance(INTEGER,INTEGER); --12 , ID de chaque personne entre qui faire le lien
+--EXECUTE resumer; --13
+--EXECUTE match_parfait(VARCHAR); --14 , pseudonyme de la personne concerncée
+--EXECUTE difference_age_max; --15
+--EXECUTE classement_tag; --16
+--EXECUTE meilleurs_matchs(VARCHAR); --17 , pseudonyme de la personne concernée
+--EXECUTE lieu_max_accessibles; --18
+--EXECUTE discussion; --19
