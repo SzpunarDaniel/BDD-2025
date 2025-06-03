@@ -240,7 +240,7 @@ WITH RECURSIVE parcours(current_id, chemin, distance) AS (
     END = ANY(chemin)
   )
 )
-SELECT distance
+SELECT distance , chemin
 FROM parcours
 WHERE current_id = $2
 ORDER BY distance
@@ -393,6 +393,8 @@ JOIN Profil_BigMatch pb2 ON m.utilisateur2 = pb2.pseudonyme
 JOIN Compte c2 ON pb2.email = c2.email
 JOIN Utilisateur u2 ON c2.email = u2.email
 
+WHERE u1.date_naissance IS NOT NULL
+AND u2.date_naissance IS NOT NULL
 ORDER BY difference_age DESC
 LIMIT 1;
 
@@ -544,9 +546,9 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 --EXECUTE interesse_meme_tag_b; --10
 --EXECUTE nb_date_naissance_a; --11a
 --EXECUTE nb_date_naissance_b; --11b
---EXECUTE distance(1,2); --12 , ID de chaque personne entre qui faire le lien
+--EXECUTE distance(1,40); --12 , ID de chaque personne entre qui faire le lien
 --EXECUTE resumer; --13
-EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
+--EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
 --EXECUTE difference_age_max; --15
 --EXECUTE classement_tag; --16
 --EXECUTE meilleurs_matchs('Marizz'); --17 , pseudonyme de la personne concernée
