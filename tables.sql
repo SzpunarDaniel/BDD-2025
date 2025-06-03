@@ -42,7 +42,6 @@ CREATE TABLE Compte_facebook (
     id_Compte SERIAL PRIMARY KEY,
     email VARCHAR(255) UNIQUE NOT NULL,
     pseudonyme VARCHAR(100) UNIQUE,
-    nb_amis INTEGER CHECK(nb_amis>=0),
     date_creation_compte DATE,
     FOREIGN KEY (email) REFERENCES Compte(email) ON DELETE CASCADE
 );
