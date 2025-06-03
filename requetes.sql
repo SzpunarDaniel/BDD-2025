@@ -2,7 +2,7 @@
 
     --Tout les évenements qui ont lieu dans ta ville dans le prochain mois trié par prix
 PREPARE evenement_a_venir(INTEGER) AS
-SELECT e.nom
+SELECT e.nom, e.date_evenement , l.nom AS nom_lieu, l.adresse , l.ville
 FROM Evenement e
 JOIN Lieu l ON e.lieu = l.id
 WHERE e.date_evenement <= CURRENT_DATE + INTERVAL '30 days' 
@@ -418,7 +418,7 @@ interactions_negatives AS ( -- Interactions négatives (dislikes)
         COUNT(*) AS nb_negatifs
     FROM Interaction i
     JOIN Tag t ON t.id_Taggeur = i.user2 AND t.table_concernee = 'Profil_BigMatch'
-    WHERE i.valeur = 'Dislike'
+    WHERE i.valeur = 'Nope'
     GROUP BY t.nom
 ),
 tags_stats AS ( -- Tags avec statistiques
@@ -442,7 +442,7 @@ SELECT -- Résultat final
     nb_total,
     ROUND(taux_positif, 1) AS taux_positif_pourcentage,
     CASE 
-        WHEN nb_total < 10 THEN 'Peu de données'
+        WHEN nb_total < 2 THEN 'Peu de données'
         WHEN taux_positif >= 70 THEN 'Très attirant'
         WHEN taux_positif BETWEEN 55 AND 70 THEN 'Attirant'
         WHEN taux_positif BETWEEN 45 AND 55 THEN 'Neutre'
@@ -527,7 +527,7 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 
 ------------------------------------- Execution des requêtes
 
---EXECUTE evenement_a_venir(1); -- 1. ID de l'utilisateur
+--EXECUTE evenement_a_venir(2); -- 1. ID de l'utilisateur
 --EXECUTE all_match; --2
 --EXECUTE evenement_moins_trentre_ans; --3
 --EXECUTE moyenne_tranche_age; --4
@@ -537,8 +537,8 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 --EXECUTE fantome; --8
 --EXECUTE interesse_meme_tag_a; --9
 --EXECUTE interesse_meme_tag_b; --10
---EXECUTE nb_date_naissance_a; --11a
---EXECUTE nb_date_naissance_b; --11b
+EXECUTE nb_date_naissance_a; --11a
+EXECUTE nb_date_naissance_b; --11b
 --EXECUTE distance(1,2); --12 , ID de chaque personne entre qui faire le lien
 --EXECUTE resumer; --13
 --EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
