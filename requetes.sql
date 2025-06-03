@@ -118,7 +118,7 @@ FROM (
     WHERE i1.valeur = 'Like'
 ) AS likes_et_matchs
 GROUP BY user1
-HAVING COUNT(*) >= 5  -- Au moins 5 likes envoyés
+HAVING COUNT(*) >= 1  -- Au moins 1 likes envoyés
 ORDER BY taux_reussite DESC, total_matchs DESC
 LIMIT 10;
 
@@ -191,22 +191,22 @@ WHERE nb_evenements_avec_tag = nb_evenements_total
 ORDER BY pseudonyme;
 
 -- 10. Deux requêtes qui renverraient le même résultat sans NULLs mais donnent des résultats différents avec NULLs:
+    --Nombre de personnes ayant spécifié une date de naissance
+
 --     a) Première version
 -- Compter uniquement les dates de naissance non NULL
 PREPARE nb_date_naissance_a AS
-SELECT g.ville, COUNT(u.date_naissance) AS utilisateurs_avec_date_naissance
+SELECT u.ville, COUNT(u.date_naissance) AS utilisateurs_avec_date_naissance
 FROM Utilisateur u
-RIGHT JOIN Lieu g ON u.ville = g.ville
-GROUP BY g.ville;
+GROUP BY u.ville;
 
 --     b) Deuxième version (donne un résultat différent à cause des NULLs)
 
 -- Compter toutes les lignes, même avec date_naissance NULL
 PREPARE nb_date_naissance_b AS
-SELECT g.ville, COUNT(*) AS total_utilisateurs
+SELECT u.ville, COUNT(*) AS total_utilisateurs
 FROM Utilisateur u
-RIGHT JOIN Lieu g ON u.ville = g.ville
-GROUP BY g.ville;
+GROUP BY u.ville;
 
 -- 11. Requête récursive (par exemple pour calculer la prochaine date disponible pour un lieu très demandé)
 
@@ -541,9 +541,9 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 --EXECUTE nb_date_naissance_b; --11b
 --EXECUTE distance(1,2); --12 , ID de chaque personne entre qui faire le lien
 --EXECUTE resumer; --13
---EXECUTE match_parfait('LuluParis'); --14 , pseudonyme de la personne concerncée
+--EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
 --EXECUTE difference_age_max; --15
 --EXECUTE classement_tag; --16
---EXECUTE meilleurs_matchs('LuluParis'); --17 , pseudonyme de la personne concernée
+--EXECUTE meilleurs_matchs('Marizz'); --17 , pseudonyme de la personne concernée
 --EXECUTE lieu_max_accessibles; --18
 --EXECUTE discussion; --19
