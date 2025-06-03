@@ -376,8 +376,31 @@ JOIN Genre g ON ut.genre = g.libelle
 WHERE ec.nb_evenements_communs >= 5
 ORDER BY ec.nb_evenements_communs DESC, u.pseudonyme;
 --------------------------------------------------------------------------------------------------------------------------------------------------
--- Rencontres manquées
+-- Match avec la plus grosse différence d'âge 
 
+WITH matchs AS 
+SELECT i1.user1 AS utilisateur1, i2.user1 AS utilisateur2
+FROM Interaction i1
+JOIN Interaction i2 ON i1.user1 = i2.user2 AND i1.user2 = i2.user1
+WHERE i1.valeur = 'Like' AND i2.valeur = 'Like'
+
+SELECT 
+    pb1.pseudonyme AS user1,
+    pb2.pseudonyme AS user2,
+    EXTRACT(YEAR FROM AGE(u1.date_naissance)) AS age_user1,
+    EXTRACT(YEAR FROM AGE(u2.date_naissance)) AS age_user2,
+    ABS(EXTRACT(YEAR FROM AGE(u1.date_naissance)) - EXTRACT(YEAR FROM AGE(u2.date_naissance))) AS difference_age
+FROM Match m
+JOIN Profil_BigMatch pb1 ON m.user1 = pb1.pseudonyme
+JOIN Compte c1 ON pb1.email = c1.email
+JOIN Utilisateur u1 ON c1.email = u1.email
+
+JOIN Profil_BigMatch pb2 ON m.user2 = pb2.pseudonyme
+JOIN Compte c2 ON pb2.email = c2.email
+JOIN Utilisateur u2 ON c2.email = u2.email
+
+ORDER BY difference_age DESC
+LIMIT 1;
 
 --------------------------------------------------------------------------------------------------------------------------------------------------
 -- classement des tags des plus "attirants" aux plus repoussants
