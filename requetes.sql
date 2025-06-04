@@ -302,12 +302,19 @@ tags_autres_utilisateurs AS (
     JOIN Tag t ON t.id_Taggeur = p.pseudonyme AND t.table_concernee = 'Profil_BigMatch'
     JOIN Utilisateur u ON p.email = u.email
     JOIN Genre g ON u.genre = g.libelle
+    JOIN Orientation o ON u.orientation = o.libelle
     JOIN utilisateur_cible uc ON 1=1
-    JOIN Compatibilite c ON (
-        c.orientation_ID = uc.orientation_id
-        AND c.genre_source_ID = uc.genre_id
-        AND c.genre_cible_ID = g.id
-        AND c.compatibilite = TRUE
+    JOIN Compatibilite c1 ON (
+        c1.orientation_ID = uc.orientation_id
+        AND c1.genre_source_ID = uc.genre_id
+        AND c1.genre_cible_ID = g.id
+        AND c1.compatibilite = TRUE
+    )
+    JOIN Compatibilite c2 ON (
+        c2.orientation_ID = o.id
+        AND c2.genre_source_ID = g.id
+        AND c2.genre_cible_ID = uc.genre_id
+        AND c2.compatibilite = TRUE
     )
     WHERE p.pseudonyme != $1
 ),
@@ -538,8 +545,8 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 --EXECUTE nb_date_naissance_a; --11a
 --EXECUTE nb_date_naissance_b; --11b
 --EXECUTE distance(1,2); --12 , ID de chaque personne entre qui faire le lien
-EXECUTE resumer; --13
---EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
+--EXECUTE resumer; --13
+EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
 --EXECUTE difference_age_max; --15
 --EXECUTE classement_tag; --16
 --EXECUTE meilleurs_matchs('Marizz'); --17 , pseudonyme de la personne concernée
