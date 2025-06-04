@@ -253,23 +253,14 @@ PREPARE resumer AS
 SELECT 
     p.pseudonyme,
     p.date_inscription,
-    COUNT(m.expediteur) AS nombre_messages_envoyes,
-    COUNT(i.user1) AS nombre_likes_envoyes,
-    COUNT(DISTINCT part.id_evenement) AS nombre_evenements_participes,
-    -- Classement des utilisateurs par nombre de messages
-    RANK() OVER (ORDER BY COUNT(m.expediteur) DESC) AS classement_activite_messagerie,
-    -- Pourcentage des messages par rapport au total
-    ROUND(COUNT(m.expediteur) * 100.0 / SUM(COUNT(m.expediteur)) OVER (), 2) AS pourcentage_messages_totaux
+    (SELECT COUNT(*) FROM Message m WHERE m.expediteur = p.pseudonyme) AS nombre_messages_envoyes,
+    (SELECT COUNT(*) FROM Interaction i WHERE i.user1 = p.pseudonyme AND i.valeur = 'Like') AS nombre_likes_envoyes,
+    (SELECT COUNT(DISTINCT id_evenement) FROM Participation WHERE pseudonyme = p.pseudonyme) AS nombre_evenements_participes,
+    RANK() OVER (ORDER BY (SELECT COUNT(*) FROM Message m WHERE m.expediteur = p.pseudonyme) DESC) AS classement_activite_messagerie,
+    ROUND((SELECT COUNT(*) FROM Message m WHERE m.expediteur = p.pseudonyme) * 100.0 / 
+         NULLIF((SELECT COUNT(*) FROM Message), 0), 2) AS pourcentage_messages_totaux
 FROM 
     Profil_BigMatch p
-LEFT JOIN 
-    Message m ON p.pseudonyme = m.expediteur
-LEFT JOIN 
-    Interaction i ON p.pseudonyme = i.user1 AND i.valeur = 'Like'
-LEFT JOIN 
-    Participation part ON p.pseudonyme = part.pseudonyme
-GROUP BY 
-    p.pseudonyme, p.date_inscription
 ORDER BY 
     nombre_messages_envoyes DESC
 LIMIT 10;
@@ -544,10 +535,10 @@ WHERE m1.expediteur < m1.destinataire;  -- Évite les doublons
 --EXECUTE fantome; --8
 --EXECUTE interesse_meme_tag_a; --9
 --EXECUTE interesse_meme_tag_b; --10
-EXECUTE nb_date_naissance_a; --11a
-EXECUTE nb_date_naissance_b; --11b
+--EXECUTE nb_date_naissance_a; --11a
+--EXECUTE nb_date_naissance_b; --11b
 --EXECUTE distance(1,2); --12 , ID de chaque personne entre qui faire le lien
---EXECUTE resumer; --13
+EXECUTE resumer; --13
 --EXECUTE match_parfait('Marizz'); --14 , pseudonyme de la personne concerncée
 --EXECUTE difference_age_max; --15
 --EXECUTE classement_tag; --16

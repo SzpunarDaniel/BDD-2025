@@ -1,4 +1,13 @@
 expediteur,destinataire,contenu,date_message
+LuluParis,PaulParis,"Salut Paul ! J'ai vu que tu aimais voyager, quelle a été ta dernière destination coup de cœur ?",2025-05-17 10:30:00
+PaulParis,LuluParis,"Hey Laura ! Mon dernier coup de cœur c'était le Vietnam, la cuisine là-bas est incroyable. Et toi, tu voyages souvent ?",2025-05-17 10:32:00
+LuluParis,PaulParis,"Pas autant que je voudrais ! Mais je rêve de faire un road-trip en Italie. Tu connais ?",2025-05-17 10:35:00
+EmmaRose,ThomasRennes,"Coucou Thomas ! J'ai vu que tu brassais ta propre bière, ça doit être passionnant !",2025-05-17 11:30:00
+ThomasRennes,EmmaRose,"Oui c'est super sympa ! Je pourrais t'en faire goûter si tu veux, j'ai une IPA aux fruits de saison qui pourrait te plaire",2025-05-17 11:32:00
+EmmaRose,ThomasRennes,"Avec plaisir ! Ça irait parfaitement avec une rando en forêt, non ? ;)",2025-05-17 11:35:00
+QuentinMars,MarineLyon,"Salut Marine ! J'ai vu que tu étais pâtissière, j'avoue que c'est un vrai faible pour moi...",2025-05-17 12:40:00
+MarineLyon,QuentinMars,"Haha attention, je pourrais te faire prendre 10kg avec mes spécialités ! Tu préfères le chocolat ou les fruits ?",2025-05-17 12:42:00
+QuentinMars,MarineLyon,"Clairement chocolat, mais je suis prêt à tout tester ! Tu fais aussi des desserts salés ?",2025-05-17 12:45:00
 DanLeMaxiAllosaure,Marizz,"Eh Mademoiselle t'es charmante, ça te dirait une glaace à la menthe ?",2023-11-14 18:00:00
 Marizz,DanLeMaxiAllosaure,"Non dsl je mange que des enfants au goûter",2023-11-15 18:01:00
 DanLeMaxiAllosaure,Marizz,"Lesgo on peut partir à la cueillette alors",2023-11-15 18:02:00
