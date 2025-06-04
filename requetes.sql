@@ -488,12 +488,19 @@ JOIN Tag t ON t.id_Taggeur = p.pseudonyme AND t.table_concernee = 'Profil_BigMat
 JOIN tags_utilisateur tu ON t.nom = tu.nom
 JOIN Utilisateur u ON p.email = u.email
 JOIN Genre g ON u.genre = g.libelle
+JOIN Orientation o ON u.orientation = o.libelle
 JOIN utilisateur_infos ui ON 1=1
-JOIN Compatibilite c ON (
-    c.orientation_ID = ui.orientation_id
-    AND c.genre_source_ID = ui.genre_id
-    AND c.genre_cible_ID = g.id
-    AND c.compatibilite = TRUE
+JOIN Compatibilite c1 ON (
+    c1.orientation_ID = ui.orientation_id
+    AND c1.genre_source_ID = ui.genre_id
+    AND c1.genre_cible_ID = g.id
+    AND c1.compatibilite = TRUE
+)
+JOIN Compatibilite c2 ON (
+    c2.orientation_ID = o.id
+    AND c2.genre_source_ID = g.id
+    AND c2.genre_cible_ID = ui.genre_id
+    AND c2.compatibilite = TRUE
 )
 WHERE p.pseudonyme != $1
 GROUP BY 
